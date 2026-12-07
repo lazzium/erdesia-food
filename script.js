@@ -175,7 +175,30 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // 5. Layer Cake flavor & supplement configurator state
+  const GENOISE_COLORS = {
+    vanille: '#F4D799',
+    chocolat: '#6A3B2B',
+    citron: '#F6E06B',
+    coco: '#FBF5E6'
+  };
+
+  const FOURRAGE_COLORS = {
+    mascarpone: { cream: '#FFFDF7', drip: '#FFFDF7' },
+    ganache: { cream: '#532B1E', drip: '#462116' },
+    nutella: { cream: '#7A4326', drip: '#67361C' },
+    beurre: { cream: '#D6BE7B', drip: '#C6B97A' },
+    speculoos: { cream: '#D28B46', drip: '#B56F2E' },
+    blanc: { cream: '#F8F2E4', drip: '#FBF8F0' }
+  };
+
+  const TIER_META = {
+    tier1: { label: 'Layer Cake · 1 étage', base: 70, twoTiers: false },
+    tier2fake: { label: 'Layer Cake · 2 étages (1 factice)', base: 110, twoTiers: true },
+    tier2real: { label: 'Layer Cake · 2 étages comestibles', base: 280, twoTiers: true }
+  };
+
   const state = {
+    tier: 'tier1',
     genoise: 'Génoise vanille (Inclus)',
     genoiseCost: 0,
     fourrage: 'Crème mascarpone vanille',
@@ -188,6 +211,21 @@ document.addEventListener('DOMContentLoaded', () => {
   const summaryText = document.getElementById('summaryText');
   const summaryEstimate = document.getElementById('summaryEstimate');
   const dietToggle = document.getElementById('dietToggle');
+  const liveTierTitle = document.getElementById('liveTierTitle');
+  const livePreviewPrice = document.getElementById('livePreviewPrice');
+  const livePreviewTags = document.getElementById('livePreviewTags');
+  const cakeSponges = document.querySelectorAll('#liveCakeSvg .cake-sponge');
+  const cakeCreams = document.querySelectorAll('#liveCakeSvg .cake-cream');
+  const cakeDrips = document.querySelectorAll('#liveCakeSvg .cake-drip');
+  const cakeTier2 = document.getElementById('cakeTier2');
+  const topFruits = document.getElementById('topFruits');
+  const topChoco = document.getElementById('topChoco');
+  const topCrumble = document.getElementById('topCrumble');
+  const decTopper = document.getElementById('decTopper');
+  const decMacarons = document.getElementById('decMacarons');
+  const decMeringues = document.getElementById('decMeringues');
+  const decFigurine = document.getElementById('decFigurine');
+  const decPrint = document.getElementById('decPrint');
   let lastEstimateText = '';
 
   function triggerPop(el, className, duration = 360) {
@@ -198,8 +236,93 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(() => el.classList.remove(className), duration);
   }
 
+  function updateLiveCakePreview(totalMin, animatePrice) {
+    const tierInfo = TIER_META[state.tier] || TIER_META.tier1;
+    if (liveTierTitle) {
+      liveTierTitle.textContent = tierInfo.label;
+    }
+    if (cakeTier2) {
+      cakeTier2.classList.toggle('is-active', tierInfo.twoTiers);
+    }
+
+    // Sponge color
+    const genLower = state.genoise.toLowerCase();
+    let spongeFill = GENOISE_COLORS.vanille;
+    if (genLower.includes('chocolat')) spongeFill = GENOISE_COLORS.chocolat;
+    else if (genLower.includes('citron')) spongeFill = GENOISE_COLORS.citron;
+    else if (genLower.includes('coco')) spongeFill = GENOISE_COLORS.coco;
+    cakeSponges.forEach((el) => el.setAttribute('fill', spongeFill));
+
+    // Filling & drip color
+    const fourLower = state.fourrage.toLowerCase();
+    let palette = FOURRAGE_COLORS.mascarpone;
+    if (fourLower.includes('ganache')) palette = FOURRAGE_COLORS.ganache;
+    else if (fourLower.includes('nutella')) palette = FOURRAGE_COLORS.nutella;
+    else if (fourLower.includes('beurre')) palette = FOURRAGE_COLORS.beurre;
+    else if (fourLower.includes('spéculoos')) palette = FOURRAGE_COLORS.speculoos;
+    else if (fourLower.includes('blanc')) palette = FOURRAGE_COLORS.blanc;
+    cakeCreams.forEach((el) => el.setAttribute('fill', palette.cream));
+    cakeDrips.forEach((el) => el.setAttribute('fill', palette.drip));
+
+    // Garnitures
+    const garnJoined = state.garnitures.join(' ').toLowerCase();
+    if (topFruits) {
+      topFruits.classList.toggle('is-active', garnJoined.includes('fruits') || garnJoined.includes('curd'));
+    }
+    if (topChoco) {
+      topChoco.classList.toggle('is-active', garnJoined.includes('nutella') || garnJoined.includes('ferrero'));
+    }
+    if (topCrumble) {
+      topCrumble.classList.toggle(
+        'is-active',
+        garnJoined.includes('spéculoos') || garnJoined.includes('pralin') || garnJoined.includes('croquants')
+      );
+    }
+
+    // Decoration supplements
+    const decorJoined = state.decors.join(' ').toLowerCase();
+    if (decTopper) decTopper.classList.toggle('is-active', decorJoined.includes('topper'));
+    if (decMacarons) decMacarons.classList.toggle('is-active', decorJoined.includes('macarons'));
+    if (decMeringues) decMeringues.classList.toggle('is-active', decorJoined.includes('meringues'));
+    if (decFigurine) decFigurine.classList.toggle('is-active', decorJoined.includes('figurine'));
+    if (decPrint) decPrint.classList.toggle('is-active', decorJoined.includes('impression'));
+
+    // Price pill
+    const priceLabel = `dès CHF ${totalMin}`;
+    if (livePreviewPrice) {
+      livePreviewPrice.textContent = priceLabel;
+      if (animatePrice && lastEstimateText && lastEstimateText !== `Base ${priceLabel}`) {
+        triggerPop(livePreviewPrice, 'is-bumping', 400);
+      }
+    }
+
+    // Live pills list
+    if (livePreviewTags) {
+      livePreviewTags.innerHTML = '';
+      const addTag = (label, variant = '') => {
+        const span = document.createElement('span');
+        span.className = `preview-tag${variant ? ` preview-tag--${variant}` : ''}`;
+        span.textContent = label.replace(/\s*\([^)]*\)/g, '');
+        livePreviewTags.appendChild(span);
+      };
+      addTag(state.genoise, 'accent');
+      addTag(state.fourrage);
+      state.garnitures.forEach((g) => addTag(g));
+      state.decors.forEach((d) => addTag(d, 'accent'));
+      if (state.dietSpecial) {
+        addTag('Sans gluten / lactose (+10 %)', 'diet');
+      }
+    }
+  }
+
   function updateConfiguratorSummary(animatePrice = true) {
-    const parts = [state.genoise, state.fourrage];
+    const tierInfo = TIER_META[state.tier] || TIER_META.tier1;
+    const parts = [
+      tierInfo.twoTiers ? tierInfo.label : null,
+      state.genoise,
+      state.fourrage
+    ].filter(Boolean);
+
     if (state.garnitures.length) {
       parts.push(`Garnitures : ${state.garnitures.join(', ')}`);
     }
@@ -212,10 +335,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     summaryText.textContent = parts.join(' · ');
 
-    const baseMin = 70 + state.genoiseCost + state.garnitureCost;
+    const baseMin = tierInfo.base + state.genoiseCost + state.garnitureCost;
     const totalMin = state.dietSpecial ? Math.round(baseMin * 1.1) : baseMin;
     const nextText = `Base dès CHF ${totalMin}`;
     summaryEstimate.textContent = nextText;
+
+    updateLiveCakePreview(totalMin, animatePrice);
 
     if (animatePrice && lastEstimateText && lastEstimateText !== nextText) {
       triggerPop(summaryEstimate, 'is-bumping', 400);
@@ -292,7 +417,9 @@ document.addEventListener('DOMContentLoaded', () => {
       });
       tab.classList.add('is-active');
       tab.setAttribute('aria-selected', 'true');
-      renderPricingTier(tab.dataset.tier);
+      state.tier = tab.dataset.tier || 'tier1';
+      renderPricingTier(state.tier);
+      updateConfiguratorSummary(true);
     });
   });
 
@@ -315,17 +442,24 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   const applySelectionBtn = document.getElementById('applySelectionBtn');
+  const liveApplyBtn = document.getElementById('liveApplyBtn');
+
+  function applyCakeSelectionToQuote() {
+    if (creationSelect) {
+      creationSelect.value = 'Layer cake';
+    }
+    if (flavorsInput) {
+      flavorsInput.value = summaryText.textContent;
+    }
+    devisSection?.scrollIntoView({ behavior: 'smooth' });
+    triggerPop(flavorsInput, 'field-flash', 950);
+  }
+
   if (applySelectionBtn) {
-    applySelectionBtn.addEventListener('click', () => {
-      if (creationSelect) {
-        creationSelect.value = 'Layer cake';
-      }
-      if (flavorsInput) {
-        flavorsInput.value = summaryText.textContent;
-      }
-      devisSection?.scrollIntoView({ behavior: 'smooth' });
-      triggerPop(flavorsInput, 'field-flash', 950);
-    });
+    applySelectionBtn.addEventListener('click', applyCakeSelectionToQuote);
+  }
+  if (liveApplyBtn) {
+    liveApplyBtn.addEventListener('click', applyCakeSelectionToQuote);
   }
 
   // 8. Quote Form handling

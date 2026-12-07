@@ -282,8 +282,117 @@
             <h2 class="display-title title-crimson">COMPOSEZ VOTRE<br />LAYER CAKE</h2>
           </div>
           <p class="band-side-note">
-            Cliquez sur vos saveurs et décorations préférées : votre récapitulatif se met à jour en direct et pré-remplit votre demande de devis.
+            Cliquez sur vos saveurs et décorations préférées : votre gâteau se compose en direct ci-dessous et pré-remplit votre devis.
           </p>
+        </div>
+
+        <!-- Sticky Live Visual Cake Preview -->
+        <div class="cake-preview-bar" id="cakePreviewBar" aria-live="polite">
+          <div class="cake-visual-stage" aria-hidden="true">
+            <svg id="liveCakeSvg" viewBox="0 0 220 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Golden Cake Topper -->
+              <g id="decTopper" class="cake-addon">
+                <line x1="94" y1="68" x2="94" y2="24" stroke="#341717" stroke-width="2.5" stroke-linecap="round" />
+                <line x1="126" y1="68" x2="126" y2="24" stroke="#341717" stroke-width="2.5" stroke-linecap="round" />
+                <rect x="74" y="14" width="72" height="22" rx="8" fill="#F6D052" stroke="#341717" stroke-width="2.5" />
+                <text x="110" y="29" text-anchor="middle" fill="#341717" font-family="Anton, sans-serif" font-size="11" letter-spacing="0.8">JOYEUX ANNIV</text>
+              </g>
+
+              <!-- Optional 2nd Tier (toggled on 2-tier formats) -->
+              <g id="cakeTier2" class="cake-addon">
+                <rect x="68" y="48" width="84" height="44" rx="8" class="cake-sponge" fill="#F4D799" stroke="#341717" stroke-width="2.5" />
+                <rect x="68" y="67" width="84" height="7" class="cake-cream" fill="#FFFDF7" stroke="#341717" stroke-width="2" />
+                <path d="M68 54 C68 49 72 48 76 48 H144 C148 48 152 49 152 54 V60 C145 64 140 57 134 62 C127 67 120 57 112 63 C104 68 96 57 88 62 C80 66 74 58 68 61 Z" class="cake-drip" fill="#FFFDF7" stroke="#341717" stroke-width="2" />
+              </g>
+
+              <!-- Main Base Tier -->
+              <g id="cakeTier1">
+                <rect x="44" y="90" width="132" height="66" rx="10" class="cake-sponge" fill="#F4D799" stroke="#341717" stroke-width="2.5" />
+                <rect x="44" y="111" width="132" height="7.5" class="cake-cream" fill="#FFFDF7" stroke="#341717" stroke-width="2" />
+                <rect x="44" y="133" width="132" height="7.5" class="cake-cream" fill="#FFFDF7" stroke="#341717" stroke-width="2" />
+                <!-- Frosting Drip -->
+                <path d="M44 97 C44 91 49 90 54 90 H166 C171 90 176 91 176 97 V104 C168 109 160 99 151 106 C142 112 134 100 124 107 C115 113 105 99 95 106 C85 112 75 100 66 106 C58 111 50 102 44 105 Z" class="cake-drip" fill="#FFFDF7" stroke="#341717" stroke-width="2.2" />
+              </g>
+
+              <!-- Impression alimentaire medallion -->
+              <g id="decPrint" class="cake-addon">
+                <circle cx="110" cy="126" r="16" fill="#FAF1DF" stroke="#341717" stroke-width="2.2" />
+                <circle cx="110" cy="126" r="12" fill="#F8C4D4" stroke="#341717" stroke-width="1.5" />
+                <path d="M105 129 L110 121 L115 129 Z" fill="#C9263E" />
+                <circle cx="114" cy="122" r="2.2" fill="#F6D052" />
+              </g>
+
+              <!-- Garniture: Fruits frais / Coulis -->
+              <g id="topFruits" class="cake-addon">
+                <circle cx="76" cy="87" r="7" fill="#C9263E" stroke="#341717" stroke-width="2" />
+                <circle cx="90" cy="85" r="6" fill="#EE6330" stroke="#341717" stroke-width="2" />
+                <circle cx="105" cy="87" r="7" fill="#C9263E" stroke="#341717" stroke-width="2" />
+                <circle cx="122" cy="86" r="5.5" fill="#4E8B57" stroke="#341717" stroke-width="2" />
+                <circle cx="137" cy="87" r="6.5" fill="#C9263E" stroke="#341717" stroke-width="2" />
+              </g>
+
+              <!-- Garniture: Chocolat / Kinder / Ferrero -->
+              <g id="topChoco" class="cake-addon">
+                <rect x="70" y="79" width="12" height="10" rx="2" transform="rotate(-12 76 84)" fill="#5B3022" stroke="#341717" stroke-width="2" />
+                <circle cx="100" cy="85" r="6" fill="#C89347" stroke="#341717" stroke-width="2" />
+                <rect x="128" y="79" width="13" height="10" rx="2" transform="rotate(14 134 84)" fill="#341717" stroke="#FAF1DF" stroke-width="1.5" />
+              </g>
+
+              <!-- Garniture: Spéculoos / Pralin / Croquants -->
+              <g id="topCrumble" class="cake-addon">
+                <rect x="64" y="85" width="7" height="5" rx="1.5" transform="rotate(18 67 87)" fill="#D9822B" stroke="#341717" stroke-width="1.6" />
+                <rect x="111" y="84" width="7" height="5" rx="1.5" transform="rotate(-16 114 86)" fill="#E5BA32" stroke="#341717" stroke-width="1.6" />
+                <rect x="144" y="85" width="7" height="5" rx="1.5" transform="rotate(10 147 87)" fill="#D9822B" stroke="#341717" stroke-width="1.6" />
+              </g>
+
+              <!-- Décor: Macarons / Fleurs -->
+              <g id="decMacarons" class="cake-addon">
+                <g transform="translate(52, 74)">
+                  <rect x="0" y="0" width="22" height="6" rx="3" fill="#F8C4D4" stroke="#341717" stroke-width="1.8" />
+                  <rect x="1" y="6" width="20" height="3.5" rx="1.5" fill="#FFFDF7" stroke="#341717" stroke-width="1.4" />
+                  <rect x="0" y="9.5" width="22" height="6" rx="3" fill="#F8C4D4" stroke="#341717" stroke-width="1.8" />
+                </g>
+                <g transform="translate(148, 76)">
+                  <circle cx="8" cy="8" r="6" fill="#EE6330" stroke="#341717" stroke-width="1.8" />
+                  <circle cx="8" cy="8" r="2.5" fill="#F6D052" />
+                </g>
+              </g>
+
+              <!-- Décor: Meringues -->
+              <g id="decMeringues" class="cake-addon">
+                <path d="M56 154 L64 139 L72 154 Z" fill="#FFFDF7" stroke="#341717" stroke-width="2" stroke-linejoin="round" />
+                <path d="M148 154 L156 139 L164 154 Z" fill="#F8C4D4" stroke="#341717" stroke-width="2" stroke-linejoin="round" />
+              </g>
+
+              <!-- Décor: Figurine étoile -->
+              <g id="decFigurine" class="cake-addon">
+                <path d="M158 58 L161 65 L169 65 L163 70 L165 77 L158 73 L151 77 L153 70 L147 65 L155 65 Z" fill="#F6D052" stroke="#341717" stroke-width="2" stroke-linejoin="round" />
+              </g>
+
+              <!-- Cake Stand -->
+              <g id="cakeStand">
+                <rect x="30" y="156" width="160" height="8" rx="4" fill="#FAF1DF" stroke="#341717" stroke-width="2.5" />
+                <path d="M95 164 H125 L132 178 H88 Z" fill="#E5BA32" stroke="#341717" stroke-width="2.5" stroke-linejoin="round" />
+                <rect x="74" y="178" width="72" height="6" rx="3" fill="#FAF1DF" stroke="#341717" stroke-width="2.5" />
+              </g>
+            </svg>
+          </div>
+
+          <div class="cake-preview-info">
+            <div class="preview-head">
+              <div class="preview-title-group">
+                <span class="preview-eyebrow">Aperçu en direct</span>
+                <strong id="liveTierTitle">Layer Cake · 1 étage</strong>
+              </div>
+              <div class="preview-cta-group">
+                <span class="preview-price" id="livePreviewPrice">dès CHF 70</span>
+                <button type="button" class="btn btn-butter btn-sm" id="liveApplyBtn">Valider →</button>
+              </div>
+            </div>
+            <div class="preview-tags" id="livePreviewTags">
+              <!-- Populated live by JS -->
+            </div>
+          </div>
         </div>
 
         <!-- 3-Column Equal-Height Flavor Selector -->

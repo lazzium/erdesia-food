@@ -803,6 +803,150 @@ h3, h4 {
 /* Interactive Atelier Layer Cake */
 .atelier-band {
   background-color: var(--cream);
+  overflow-x: clip;
+}
+
+/* Sticky Live Visual Cake Preview */
+.cake-preview-bar {
+  position: sticky;
+  top: 76px;
+  z-index: 30;
+  display: grid;
+  grid-template-columns: 165px 1fr;
+  align-items: center;
+  gap: 1.25rem;
+  background-color: var(--cocoa);
+  color: var(--cream-light);
+  border: 2.5px solid var(--cocoa);
+  border-radius: var(--radius-md);
+  padding: 0.9rem 1.25rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 5px 6px 0 var(--crimson);
+}
+
+.cake-visual-stage {
+  background-color: var(--cream);
+  border: 2px solid var(--cream-light);
+  border-radius: 14px;
+  padding: 0.35rem;
+  display: grid;
+  place-items: center;
+}
+
+.cake-visual-stage svg {
+  width: 100%;
+  max-width: 150px;
+  height: auto;
+  display: block;
+}
+
+.cake-sponge,
+.cake-cream,
+.cake-drip {
+  transition: fill 0.28s ease;
+}
+
+.cake-addon {
+  opacity: 0;
+  transform: translateY(-6px) scale(0.9);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.cake-addon.is-active {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.cake-preview-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.preview-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.preview-title-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.preview-eyebrow {
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--butter);
+}
+
+.preview-title-group strong {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  letter-spacing: 0.02em;
+  line-height: 1.05;
+}
+
+.preview-cta-group {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.preview-price {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0.35rem 0.78rem;
+  border-radius: 999px;
+  background-color: var(--crimson);
+  color: var(--cream-light);
+  border: 1.5px solid var(--cream-light);
+}
+
+.preview-price.is-bumping {
+  animation: priceBump 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.preview-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.preview-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.24rem 0.65rem;
+  border-radius: 999px;
+  background-color: rgba(255, 253, 247, 0.12);
+  border: 1px solid rgba(255, 253, 247, 0.24);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--cream);
+}
+
+.preview-tag--accent {
+  background-color: var(--butter);
+  color: var(--cocoa);
+  border-color: var(--butter);
+  font-weight: 700;
+}
+
+.preview-tag--diet {
+  background-color: var(--blush);
+  color: var(--cocoa);
+  border-color: var(--blush);
+  font-weight: 700;
 }
 
 .flavor-columns {
@@ -1385,6 +1529,10 @@ h3, h4 {
   align-items: start;
 }
 
+.quote-grid > * {
+  min-width: 0;
+}
+
 .quote-intro .speech-sticker {
   margin-bottom: 0.9rem;
 }
@@ -1421,23 +1569,29 @@ h3, h4 {
   background-color: var(--cream-light);
   border: var(--border-ink);
   border-radius: var(--radius-lg);
-  padding: clamp(1.4rem, 3.2vw, 2.15rem);
+  padding: clamp(1.25rem, 3.2vw, 2.15rem);
   box-shadow: 7px 7px 0 var(--cocoa);
   display: flex;
   flex-direction: column;
   gap: 0.95rem;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
 }
 
 .form-row {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.85rem;
+  min-width: 0;
 }
 
 .field {
   display: flex;
   flex-direction: column;
   gap: 0.32rem;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .field label {
@@ -1450,12 +1604,23 @@ h3, h4 {
 .field input,
 .field select,
 .field textarea {
+  display: block;
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  font-size: 16px;
   padding: 0.72rem 0.88rem;
   border-radius: var(--radius-sm);
   border: 2px solid rgba(52, 23, 23, 0.25);
   background-color: var(--cream);
   transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.field input[type="date"] {
+  -webkit-appearance: none;
+  appearance: none;
+  overflow: hidden;
 }
 
 .field input:focus,
@@ -1671,6 +1836,21 @@ h3, h4 {
     width: min(1160px, 100% - 1.5rem);
   }
 
+  .header-inner {
+    min-height: 58px;
+  }
+
+  .brand-pill {
+    font-size: 1rem;
+    padding: 0.26rem 0.78rem 0.26rem 0.35rem;
+    gap: 0.45rem;
+  }
+
+  .brand-pill img {
+    width: 24px;
+    height: 24px;
+  }
+
   .nav-pills,
   .header-right .btn {
     display: none;
@@ -1678,6 +1858,100 @@ h3, h4 {
 
   .menu-toggle {
     display: inline-flex;
+    width: 38px;
+    height: 38px;
+  }
+
+  /* Cleaner, lighter mobile Hero */
+  .hero {
+    min-height: auto;
+    padding-block: 1.5rem 1.85rem;
+  }
+
+  .hero-copy .speech-sticker {
+    margin-bottom: 0.75rem;
+    font-size: 0.72rem;
+    padding: 0.32rem 0.75rem;
+  }
+
+  .hero-title {
+    font-size: clamp(2rem, 8.4vw, 2.5rem);
+  }
+
+  .hero-desc {
+    margin: 0.7rem 0 0.9rem;
+    font-size: 0.92rem;
+  }
+
+  .hero-benefits {
+    margin-bottom: 1.15rem;
+    gap: 0.32rem;
+    font-size: 0.84rem;
+  }
+
+  .hero-actions {
+    width: 100%;
+    gap: 0.55rem;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+    padding: 0.75rem 1.1rem;
+    font-size: 0.82rem;
+  }
+
+  .hero-float-group {
+    display: none;
+  }
+
+  /* Compact sticky cake preview bar on mobile */
+  .cake-preview-bar {
+    top: 60px;
+    grid-template-columns: 76px 1fr;
+    gap: 0.7rem;
+    padding: 0.6rem 0.75rem;
+    box-shadow: 4px 4px 0 var(--crimson);
+  }
+
+  .cake-visual-stage {
+    padding: 0.2rem;
+    border-radius: 10px;
+  }
+
+  .preview-title-group strong {
+    font-size: 1.05rem;
+  }
+
+  .preview-eyebrow {
+    font-size: 0.62rem;
+  }
+
+  .preview-price {
+    font-size: 0.74rem;
+    padding: 0.22rem 0.55rem;
+  }
+
+  .preview-cta-group .btn-sm {
+    padding: 0.38rem 0.75rem;
+    font-size: 0.72rem;
+  }
+
+  .preview-tags {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 2px;
+  }
+
+  .preview-tags::-webkit-scrollbar {
+    display: none;
+  }
+
+  .preview-tag {
+    flex-shrink: 0;
+    font-size: 0.7rem;
+    padding: 0.18rem 0.52rem;
   }
 
   .tilted-gallery {
