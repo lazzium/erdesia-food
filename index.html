@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Erdesia Food — Gâteaux personnalisés à Genève</title>
+  <meta name="description" content="Layer cakes, number cakes, cupcakes, sablés personnalisés et sweet tables faits maison à Onex (Genève). Commandes sur mesure et devis sous 48 h." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Floating Pill Navigation -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <div class="header-left">
+        <a href="#top" class="brand-pill" aria-label="Erdesia Food Accueil">
+          <img src="assets/logo.png" alt="Logo Erdesia Food" width="32" height="32" />
+          <span>ERDESIA FOOD</span>
+        </a>
+        <nav class="nav-pills" aria-label="Navigation principale">
+          <a href="#creations" class="nav-pill">Créations</a>
+          <a href="#atelier" class="nav-pill">Layer Cakes</a>
+          <a href="#avis" class="nav-pill">Étapes &amp; Avis</a>
+          <a href="#apropos" class="nav-pill">À propos</a>
+        </nav>
+      </div>
+
+      <div class="header-right">
+        <a href="#devis" class="btn btn-cta-pill">Demander un devis</a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <nav class="mobile-nav" aria-label="Navigation mobile">
+        <a href="#creations">Nos créations</a>
+        <a href="#atelier">Atelier Layer Cake</a>
+        <a href="#avis">Commander en 4 étapes &amp; Avis</a>
+        <a href="#apropos">Bonjour, je suis Méline</a>
+        <a href="#devis" class="btn btn-crimson">Demander un devis</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Full-Bleed Cupcakes Hero + Instant Value Proposition -->
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true">
+        <img src="assets/cupcakes.jpg" alt="" />
+        <div class="hero-scrim"></div>
+      </div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="speech-sticker sticker-yellow">Pâtisserie sur mesure · Onex, Genève</span>
+
+          <h1 class="hero-title">
+            VOTRE GÂTEAU SUR MESURE,<br />
+            <span class="hero-highlight">AUSSI BON QUE BEAU</span>,<br />
+            PRÊT À ÉBLOUIR.
+          </h1>
+
+          <p class="hero-desc">
+            Marquez les esprits pour vos anniversaires, mariages et événements à Genève : des créations 100 % faites maison, allégées en beurre et en sucre, au juste prix.
+          </p>
+
+          <ul class="hero-benefits" aria-label="Ce que vous gagnez avec Erdesia Food">
+            <li>100 % personnalisé (thème, couleurs, prénom, saveurs)</li>
+            <li>Allégé en sucre &amp; beurre · Options sans gluten / lactose</li>
+            <li>Dès CHF 40 · Devis précis sous 48 h, sans engagement</li>
+          </ul>
+
+          <div class="hero-actions">
+            <a href="#devis" class="btn btn-tangerine">Demander mon devis gratuit</a>
+            <a href="#atelier" class="btn btn-butter">Composer mon Layer Cake</a>
+          </div>
+        </div>
+
+        <div class="hero-float-group">
+          <span class="speech-sticker sticker-crimson hero-sticker-float">Devis sous 48 h</span>
+          <div class="hero-trust-card">
+            <span class="trust-stars" aria-hidden="true">★★★★★</span>
+            <strong>« Aussi bon que beau ! »</strong>
+            <span>6 à 200 parts · Retrait sur RDV à Onex</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Statement + Tilted Colorful Photo Strip (Ref 1 vibe) -->
+    <section class="showcase-strip section-pad">
+      <div class="container">
+        <div class="ornament" aria-hidden="true">
+          <svg width="42" height="42" viewBox="0 0 42 42" fill="none">
+            <circle cx="21" cy="21" r="6" fill="#C9263E" />
+            <circle cx="21" cy="7" r="4.5" fill="#EE6330" />
+            <circle cx="21" cy="35" r="4.5" fill="#EE6330" />
+            <circle cx="7" cy="21" r="4.5" fill="#EE6330" />
+            <circle cx="35" cy="21" r="4.5" fill="#EE6330" />
+            <circle cx="11" cy="11" r="3.5" fill="#F6D052" />
+            <circle cx="31" cy="11" r="3.5" fill="#F6D052" />
+            <circle cx="11" cy="31" r="3.5" fill="#F6D052" />
+            <circle cx="31" cy="31" r="3.5" fill="#F6D052" />
+          </svg>
+        </div>
+
+        <p class="strip-kicker">À ONEX · GENÈVE</p>
+        <h2 class="strip-statement">
+          DES GÂTEAUX AUSSI BEAUX QUE BONS, FAITS MAISON POUR VOS FÊTES !
+        </h2>
+
+        <div class="tilted-gallery">
+          <figure class="tilted-frame mat-crimson tilt-neg-2">
+            <img src="assets/layer-cake-main.jpg" alt="Layer cake sur mesure Erdesia Food" loading="lazy" />
+            <figcaption>Layer Cakes</figcaption>
+          </figure>
+          <figure class="tilted-frame mat-butter tilt-pos-2">
+            <img src="assets/number-cake.jpg" alt="Number cake personnalisé" loading="lazy" />
+            <figcaption>Number Cakes</figcaption>
+          </figure>
+          <figure class="tilted-frame mat-cocoa tilt-neg-1">
+            <img src="assets/cupcakes.jpg" alt="Cupcakes décorés faits maison" loading="lazy" />
+            <figcaption>Cupcakes</figcaption>
+          </figure>
+          <figure class="tilted-frame mat-blush tilt-pos-2">
+            <img src="assets/sables.jpg" alt="Sablés personnalisés" loading="lazy" />
+            <figcaption>Sablés gravés</figcaption>
+          </figure>
+          <figure class="tilted-frame mat-tangerine tilt-neg-2">
+            <img src="assets/sweet-table.jpg" alt="Sweet table assortiment" loading="lazy" />
+            <figcaption>Sweet Tables</figcaption>
+          </figure>
+        </div>
+
+        <div class="strip-callout-row">
+          <div class="speech-callout">
+            Pour que chaque création soit soignée, je prépare vos gâteaux à la commande, allégés en beurre et en sucre, avec options sans gluten &amp; sans lactose.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Color-Blocked Staggered Creations (Ref 2 "On The Cooling Rack" vibe) -->
+    <section class="creations-band section-pad" id="creations">
+      <div class="container">
+        <div class="band-header">
+          <h2 class="display-title title-crimson">NOS CRÉATIONS<br />SUR COMMANDE</h2>
+          <p class="band-side-note">
+            Cinq univers gourmands préparés à la main à Onex (Genève). Retrait sur rendez-vous. Devis précis sous 48 h, sans engagement.
+          </p>
+        </div>
+
+        <!-- Row 1: 3 Staggered Bold Color Cards -->
+        <div class="rack-grid-3">
+          <!-- Card 1: Crimson -->
+          <article class="rack-card card-crimson">
+            <div class="rack-media">
+              <span class="top-tag tag-cream">Le plus commandé</span>
+              <img src="assets/layer-cake-main.jpg" alt="Layer cake Erdesia Food" loading="lazy" />
+              <span class="price-pill pill-butter">dès CHF 50</span>
+            </div>
+            <div class="rack-body">
+              <h3>LAYER CAKE<br />SUR MESURE</h3>
+              <p>Génoise moelleuse, crème généreuse et décoration pensée avec vous : couleurs, thème, prénom ou figurine. De 6 à 200 parts.</p>
+              <div class="rack-actions">
+                <a href="#atelier" class="btn btn-butter btn-sm">Choisir mes saveurs</a>
+                <button type="button" class="btn btn-outline-light btn-sm select-creation-btn" data-creation="Layer cake">Devis →</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2: Butter Yellow (Staggered UP on desktop) -->
+          <article class="rack-card card-butter stagger-up">
+            <div class="rack-media">
+              <span class="top-tag tag-crimson">6 à 20 parts</span>
+              <img src="assets/number-cake.jpg" alt="Number / Letter cake personnalisé" loading="lazy" />
+              <span class="price-pill pill-crimson">dès CHF 40</span>
+            </div>
+            <div class="rack-body">
+              <h3>NUMBER &amp;<br />LETTER CAKE</h3>
+              <p>Un chiffre ou une lettre sur pâte sablée vanille ou chocolat, garni de crème mascarpone, fruits et macarons. 2 chiffres dès CHF 130.</p>
+              <div class="rack-actions">
+                <button type="button" class="btn btn-crimson btn-sm select-creation-btn" data-creation="Number / letter cake">Demander un devis</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3: Deep Cocoa (Staggered DOWN on desktop) -->
+          <article class="rack-card card-cocoa stagger-down">
+            <div class="rack-media">
+              <span class="top-tag tag-butter">Dès 6 pièces</span>
+              <img src="assets/cupcakes.jpg" alt="Cupcakes classiques et mini" loading="lazy" />
+              <span class="price-pill pill-butter">dès CHF 24</span>
+            </div>
+            <div class="rack-body">
+              <h3>CUPCAKES<br />CLASSIQUES &amp; MINI</h3>
+              <p>Classiques dès CHF 24 (6 pièces) ou mini dès CHF 15. Génoise, topping et fourrage décorés aux couleurs de votre fête.</p>
+              <div class="rack-actions">
+                <button type="button" class="btn btn-butter btn-sm select-creation-btn" data-creation="Cupcakes">Demander un devis</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Row 2: 2 Balanced Bold Color Cards -->
+        <div class="rack-grid-2">
+          <!-- Card 4: Frosting Blush -->
+          <article class="rack-card card-blush">
+            <div class="rack-media">
+              <span class="top-tag tag-crimson">Dès 10 pièces</span>
+              <img src="assets/sables.jpg" alt="Sablés personnalisés" loading="lazy" />
+              <span class="price-pill pill-crimson">dès CHF 30</span>
+            </div>
+            <div class="rack-body">
+              <h3>SABLÉS PERSONNALISÉS</h3>
+              <p>Votre prénom, une date, un message ou un logo sur un biscuit à croquer (unis ou effet marbre). Idéal en cadeaux d’invités pour mariage ou baby shower.</p>
+              <div class="rack-actions">
+                <button type="button" class="btn btn-cocoa btn-sm select-creation-btn" data-creation="Sablés personnalisés">Choisir pour mon devis →</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 5: Warm Tangerine -->
+          <article class="rack-card card-tangerine">
+            <div class="rack-media">
+              <span class="top-tag tag-cream">Formules dès CHF 75</span>
+              <img src="assets/sweet-table.jpg" alt="Sweet Table cake pops et magnum cakes" loading="lazy" />
+              <span class="price-pill pill-butter">dès CHF 20</span>
+            </div>
+            <div class="rack-body">
+              <h3>SWEET TABLE</h3>
+              <p>Cake pops, magnum cakes et meringues en sucettes décorés dans une ou deux couleurs. Formules Mini (15 invités), Classique (30) ou Fête (45).</p>
+              <div class="rack-actions">
+                <button type="button" class="btn btn-cocoa btn-sm select-creation-btn" data-creation="Sweet table">Choisir pour mon devis →</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Crimson Marquee Ticker Ribbon (Exact Ref 2 divider) -->
+    <div class="marquee-bar" aria-label="Points forts Erdesia Food">
+      <div class="marquee-track">
+        <span>FAIT MAISON À GENÈVE</span>
+        <span>•</span>
+        <span>ALLÉGÉ EN BEURRE &amp; SUCRE</span>
+        <span>•</span>
+        <span>RETRAIT SUR RDV À ONEX</span>
+        <span>•</span>
+        <span>OPTIONS SANS GLUTEN &amp; SANS LACTOSE</span>
+        <span>•</span>
+        <span>DEVIS PRÉCIS SOUS 48 H</span>
+        <span>•</span>
+        <span>FAIT MAISON À GENÈVE</span>
+        <span>•</span>
+        <span>ALLÉGÉ EN BEURRE &amp; SUCRE</span>
+        <span>•</span>
+        <span>RETRAIT SUR RDV À ONEX</span>
+        <span>•</span>
+        <span>OPTIONS SANS GLUTEN &amp; SANS LACTOSE</span>
+        <span>•</span>
+        <span>DEVIS PRÉCIS SOUS 48 H</span>
+        <span>•</span>
+      </div>
+    </div>
+
+    <!-- Interactive Atelier Layer Cake -->
+    <section class="atelier-band section-pad" id="atelier">
+      <div class="container">
+        <div class="band-header">
+          <div>
+            <span class="speech-sticker sticker-tangerine">Dès CHF 70 · 6 à 8 parts</span>
+            <h2 class="display-title title-crimson">COMPOSEZ VOTRE<br />LAYER CAKE</h2>
+          </div>
+          <p class="band-side-note">
+            Cliquez sur vos saveurs et décorations préférées : votre récapitulatif se met à jour en direct et pré-remplit votre demande de devis.
+          </p>
+        </div>
+
+        <!-- 3-Column Equal-Height Flavor Selector -->
+        <div class="flavor-columns" role="group" aria-label="Configurateur de saveurs Layer Cake">
+          <!-- Column 1: Génoise -->
+          <div class="flavor-card">
+            <div class="flavor-card-head">
+              <span class="step-pill pill-crimson-sm">01</span>
+              <div>
+                <h3>GÉNOISE</h3>
+                <p>Base moelleuse (1 choix)</p>
+              </div>
+            </div>
+            <div class="flavor-options" data-group="genoise" data-mode="single">
+              <button type="button" class="flavor-option is-selected" data-value="Génoise vanille (Inclus)" data-cost="0">
+                <span>Génoise vanille</span>
+                <span class="price-tag">Inclus</span>
+              </button>
+              <button type="button" class="flavor-option" data-value="Génoise chocolat (Inclus)" data-cost="0">
+                <span>Génoise chocolat</span>
+                <span class="price-tag">Inclus</span>
+              </button>
+              <button type="button" class="flavor-option" data-value="Génoise citron (+ CHF 5)" data-cost="5">
+                <span>Génoise citron</span>
+                <span class="price-tag">+ CHF 5</span>
+              </button>
+              <button type="button" class="flavor-option" data-value="Génoise coco (+ CHF 5)" data-cost="5">
+                <span>Génoise coco</span>
+                <span class="price-tag">+ CHF 5</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Column 2: Fourrage -->
+          <div class="flavor-card">
+            <div class="flavor-card-head">
+              <span class="step-pill pill-butter-sm">02</span>
+              <div>
+                <h3>FOURRAGE</h3>
+                <p>Crème principale (1 choix)</p>
+              </div>
+            </div>
+            <div class="flavor-options" data-group="fourrage" data-mode="single">
+              <button type="button" class="flavor-option is-selected" data-value="Crème mascarpone vanille" data-cost="0">
+                <span>Crème mascarpone vanille</span>
+                <span class="price-tag">Inclus</span>
+              </button>
+              <button type="button" class="flavor-option" data-value="Ganache chocolat" data-cost="0">
+                <span>Ganache chocolat</span>
+                <span class="price-tag">Inclus</span>
+              </button>
+              <button type="button" class="flavor-option" data-value="Crème Nutella" data-cost="0">
+                <span>Crème Nutella</span>
+                <span class="price-tag">Inclus</span>
+              </button>
+              <button type="button" class="flavor-option" data-value="Crème au beurre (noisette ou pistache)" data-cost="0">
+                <span>Crème au beurre (noisette, pistache)</span>
+                <span class="price-tag">Inclus</span>
+              </button>
+              <button type="button" class="flavor-option" data-value="Crème spéculoos / Oréo" data-cost="0">
+                <span>Crème spéculoos / Oréo</span>
+                <span class="price-tag">Inclus</span>
+              </button>
+              <button type="button" class="flavor-option" data-value="Chocolat blanc / coco" data-cost="0">
+                <span>Chocolat blanc / coco</span>
+                <span class="price-tag">Inclus</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Column 3: Garniture -->
+          <div class="flavor-card">
+            <div class="flavor-card-head">
+              <span class="step-pill pill-tangerine-sm">03</span>
+              <div>
+                <h3>GARNITURE</h3>
+                <p>Touche gourmande (choix multiples)</p>
+              </div>
+            </div>
+            <div class="flavor-options" data-group="garniture" data-mode="multi">
+              <button type="button" class="flavor-option" data-value="Fruits frais de saison (+ CHF 10)" data-cost="10">
+                <span>Fruits frais (selon la saison)</span>
+                <span class="price-tag">+ CHF 10</span>
+              </button>
+              <button type="button" class="flavor-option" data-value="Curd ou coulis aux fruits (+ CHF 10)" data-cost="10">
+                <span>Curd ou coulis aux fruits</span>
+                <span class="price-tag">+ CHF 10</span>
+              </button>
+              <button type="button" class="flavor-option" data-value="Nutella, Kinder, Oréo (+ CHF 5)" data-cost="5">
+                <span>Nutella, Kinder, Oréo</span>
+                <span class="price-tag">+ CHF 5</span>
+              </button>
+              <button type="button" class="flavor-option" data-value="Ferrero, Raffaello (+ CHF 5)" data-cost="5">
+                <span>Ferrero, Raffaello</span>
+                <span class="price-tag">+ CHF 5</span>
+              </button>
+              <button type="button" class="flavor-option" data-value="Pâte ou éclats de spéculoos (+ CHF 5)" data-cost="5">
+                <span>Pâte ou éclats de spéculoos</span>
+                <span class="price-tag">+ CHF 5</span>
+              </button>
+              <button type="button" class="flavor-option" data-value="Éclats de pralin (+ CHF 5)" data-cost="5">
+                <span>Éclats de pralin</span>
+                <span class="price-tag">+ CHF 5</span>
+              </button>
+              <button type="button" class="flavor-option" data-value="Croquants noisettes/amandes/pistaches/praliné (+ CHF 0,50/part)" data-cost="0">
+                <span>Noisettes, pistaches, croustillant</span>
+                <span class="price-tag">+ CHF 0,50/part</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Supplements Decoration -->
+        <div class="supplements-box">
+          <div class="supplements-head">
+            <div>
+              <h3>SUPPLÉMENTS POUR LA DÉCORATION</h3>
+              <p>Finitions personnalisées ajoutées à votre gâteau sur mesure</p>
+            </div>
+            <label class="diet-toggle">
+              <input type="checkbox" id="dietToggle" />
+              <span>Sans gluten ou sans lactose (<strong>+10 %</strong>)</span>
+            </label>
+          </div>
+
+          <div class="supplements-grid" data-group="decor" data-mode="multi">
+            <button type="button" class="supplement-chip" data-value="Topper « Joyeux anniversaire » (+ CHF 5)">
+              <span class="sup-name">Topper « Joyeux anniversaire »</span>
+              <span class="sup-price">+ CHF 5 / pièce</span>
+            </button>
+            <button type="button" class="supplement-chip" data-value="Macarons / Fleurs (+ CHF 3/pièce)">
+              <span class="sup-name">Macarons / Fleurs</span>
+              <span class="sup-price">+ CHF 3 / pièce</span>
+            </button>
+            <button type="button" class="supplement-chip" data-value="Meringues (+ CHF 1/pièce)">
+              <span class="sup-name">Meringues</span>
+              <span class="sup-price">+ CHF 1 / pièce</span>
+            </button>
+            <button type="button" class="supplement-chip" data-value="Figurine (dès CHF 25)">
+              <span class="sup-name">Figurine personnalisée</span>
+              <span class="sup-price">Dès CHF 25</span>
+            </button>
+            <button type="button" class="supplement-chip" data-value="Impression alimentaire (+ CHF 20)">
+              <span class="sup-name">Impression alimentaire</span>
+              <span class="sup-price">+ CHF 20</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Pricing Tier Reference + Live Summary -->
+        <div class="atelier-bottom">
+          <div class="pricing-reference">
+            <div class="pricing-tabs" role="tablist" aria-label="Formats de Layer Cake">
+              <button type="button" class="pricing-tab is-active" data-tier="tier1" role="tab" aria-selected="true">1 étage</button>
+              <button type="button" class="pricing-tab" data-tier="tier2fake" role="tab" aria-selected="false">2 étages (1 factice)</button>
+              <button type="button" class="pricing-tab" data-tier="tier2real" role="tab" aria-selected="false">2 étages comestibles</button>
+            </div>
+            <div class="pricing-list" id="pricingList" role="tabpanel">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <div class="selection-summary" aria-live="polite">
+            <div class="summary-top">
+              <span class="summary-badge">Votre composition</span>
+              <span class="summary-estimate" id="summaryEstimate">Base dès CHF 70</span>
+            </div>
+            <p class="summary-text" id="summaryText">
+              Génoise vanille · Crème mascarpone vanille
+            </p>
+            <button type="button" class="btn btn-butter btn-full" id="applySelectionBtn">
+              Utiliser cette sélection pour mon devis
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Frosting Blush Pink Band: 4 Staggered Steps + Client Reviews (Ref 2 middle band) -->
+    <section class="blush-band section-pad" id="avis">
+      <div class="container">
+        <div class="band-header">
+          <h2 class="display-title title-crimson">COMMANDER EN<br />QUATRE ÉTAPES</h2>
+          <p class="band-side-note">
+            Délai conseillé : au moins 10 jours avant votre événement. Pour une demande plus proche, écrivez-moi !
+          </p>
+        </div>
+
+        <div class="stagger-steps">
+          <article class="step-card step-cream">
+            <span class="step-badge badge-butter">ÉTAPE 01</span>
+            <h3>DITES-MOI VOS ENVIES</h3>
+            <p>Date, nombre de parts, thème et saveurs : le formulaire ci-dessous vous guide pas à pas.</p>
+          </article>
+
+          <article class="step-card step-crimson step-drop">
+            <span class="step-badge badge-butter">ÉTAPE 02</span>
+            <h3>JE CONFIRME SOUS 48 H</h3>
+            <p>Je vous réponds du lundi au vendredi (09h–17h) avec un devis précis, sans engagement.</p>
+          </article>
+
+          <article class="step-card step-cream">
+            <span class="step-badge badge-crimson">ÉTAPE 03</span>
+            <h3>ACOMPTE DE 30 %</h3>
+            <p>Votre date est bloquée dès réception de l’acompte. Le solde se règle au plus tard 7 jours avant.</p>
+          </article>
+
+          <article class="step-card step-cocoa step-drop">
+            <span class="step-badge badge-butter">ÉTAPE 04</span>
+            <h3>RETRAIT À ONEX</h3>
+            <p>Récupérez votre gâteau sur rendez-vous (L–V 18h–20h · Sam 10h–17h · Dim 12h30–16h30).</p>
+          </article>
+        </div>
+
+        <!-- Client Reviews -->
+        <div class="reviews-wrap">
+          <h3 class="reviews-title">ILS ONT GOÛTÉ, ILS EN PARLENT</h3>
+          <div class="testimonials-grid">
+            <article class="testimonial-card">
+              <p class="quote">« Merci pour ce délicieux gâteau, il était aussi bon que beau. »</p>
+              <div class="testimonial-author">
+                <img src="assets/testimonial-1.jpg" alt="Gâteau suspendu Erdesia Food" />
+                <div>
+                  <strong>Gâteau suspendu</strong>
+                  <span>Commande sur mesure · Genève</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="testimonial-card">
+              <p class="quote">« Le gâteau était juste parfait ! Merci encore. »</p>
+              <div class="testimonial-author">
+                <img src="assets/testimonial-2.jpg" alt="Gâteau thème Jasmine Erdesia Food" />
+                <div>
+                  <strong>Thème Jasmine</strong>
+                  <span>Anniversaire sur mesure · Genève</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="testimonial-card">
+              <p class="quote">« Mon fils a adoré son gâteau, et les invités aussi. Merci. »</p>
+              <div class="testimonial-author">
+                <img src="assets/testimonial-3.jpg" alt="Gâteau original Une petite bière Erdesia Food" />
+                <div>
+                  <strong>Une petite bière ?</strong>
+                  <span>Layer cake personnalisé · Genève</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Butter Yellow Band: About Méline with Polaroid Portrait (Ref 2 bottom band) -->
+    <section class="butter-band section-pad" id="apropos">
+      <div class="container about-grid">
+        <div class="polaroid-wrap">
+          <span class="speech-sticker sticker-crimson polaroid-sticker">Onex · Genève</span>
+          <figure class="polaroid-frame">
+            <img src="assets/about-meline.jpg" alt="Méline, pâtissière fondatrice d'Erdesia Food à Genève" loading="lazy" />
+            <figcaption>Méline · Erdesia Food</figcaption>
+          </figure>
+        </div>
+
+        <div class="about-content">
+          <h2 class="display-title title-crimson">BONJOUR,<br />JE SUIS MÉLINE</h2>
+          <p class="about-lead">
+            Pâtissière passionnée à Genève, je prépare chaque création fait maison, à la commande, pour vos anniversaires et vos moments de fête.
+          </p>
+          <p>
+            Mon but : vous offrir des gâteaux élégants, généreux et de grande qualité à des prix justes.
+            Parce que beaucoup d’entre vous font attention à ce qu’ils mangent, je réalise des recettes
+            <strong>allégées en beurre et en sucre</strong>, avec options <strong>sans gluten ou sans lactose</strong> (+10 %).
+          </p>
+
+          <div class="info-cards">
+            <div class="info-mini">
+              <strong>RETRAIT SUR RENDEZ-VOUS · ONEX</strong>
+              <span>Lun–Ven 18h–20h · Sam 10h–17h · Dim 12h30–16h30</span>
+            </div>
+            <div class="info-mini">
+              <strong>CONSERVATION &amp; ALLERGIES</strong>
+              <span>Jusqu’à 2 jours au frais · Signalez toute allergie lors du devis</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cream Quote Form Band -->
+    <section class="quote-band section-pad" id="devis">
+      <div class="container quote-grid">
+        <div class="quote-intro">
+          <span class="speech-sticker sticker-butter">Devis gratuit · Réponse sous 48 h</span>
+          <h2 class="display-title title-crimson">COMMANDEZ VOTRE<br />CRÉATION SUCRÉE</h2>
+          <p>
+            Dites-moi ce dont vous rêvez : je vous réponds avec un tarif précis et sans engagement.
+          </p>
+
+          <ul class="quote-checklist">
+            <li>Délai conseillé : 10 jours avant votre événement</li>
+            <li>Retrait à Onex (adresse communiquée à la validation)</li>
+            <li>Acompte de 30 % pour réserver votre date</li>
+          </ul>
+        </div>
+
+        <form class="quote-form" id="quoteForm" novalidate>
+          <div class="form-row">
+            <div class="field">
+              <label for="firstName">Prénom *</label>
+              <input type="text" id="firstName" name="firstName" placeholder="Votre prénom" required />
+            </div>
+            <div class="field">
+              <label for="lastName">Nom *</label>
+              <input type="text" id="lastName" name="lastName" placeholder="Votre nom" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="email">E-mail *</label>
+              <input type="email" id="email" name="email" placeholder="votre@email.com" required />
+            </div>
+            <div class="field">
+              <label for="phone">Téléphone *</label>
+              <input type="tel" id="phone" name="phone" placeholder="+41 79 000 00 00" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="creationType">Type de création *</label>
+              <select id="creationType" name="creationType" required>
+                <option value="Layer cake">Layer cake (dès CHF 50)</option>
+                <option value="Number / letter cake">Number / letter cake (dès CHF 40)</option>
+                <option value="Cupcakes">Cupcakes (dès CHF 24)</option>
+                <option value="Sablés personnalisés">Sablés personnalisés (dès CHF 30)</option>
+                <option value="Sweet table">Sweet table (dès CHF 20)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="eventDate">Date de l’événement *</label>
+              <input type="date" id="eventDate" name="eventDate" required />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="guests">Nombre de personnes ou de pièces *</label>
+            <input type="text" id="guests" name="guests" placeholder="Ex : 20 parts ou 12 cupcakes" required />
+          </div>
+
+          <div class="field">
+            <label for="flavorsInput">Saveurs, décorations &amp; régime alimentaire</label>
+            <textarea id="flavorsInput" name="flavorsInput" rows="3" placeholder="Ex : Génoise vanille, crème mascarpone, fruits frais, thème doré/ivoire..."></textarea>
+          </div>
+
+          <div class="field">
+            <label for="detailsInput">Thème, couleurs ou précisions</label>
+            <textarea id="detailsInput" name="detailsInput" rows="2" placeholder="Prénom sur le gâteau, âge, allergies éventuelles..."></textarea>
+          </div>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="termsCheck" required />
+            <span>J’ai bien noté le retrait à Onex (Genève) et l’acompte de 30 % à la validation.</span>
+          </label>
+
+          <p class="form-error" id="formError" role="alert" hidden></p>
+
+          <button type="submit" class="btn btn-crimson btn-full">Préparer ma demande de devis</button>
+
+          <div class="quote-result" id="quoteResult" hidden>
+            <div class="result-head">
+              <strong>Récapitulatif prêt à envoyer</strong>
+              <span>Sans engagement · Réponse sous 48 h</span>
+            </div>
+            <pre class="result-preview" id="resultPreview"></pre>
+            <div class="result-actions">
+              <a id="mailtoBtn" href="mailto:erdesiafood@gmail.com" class="btn btn-crimson btn-sm">Envoyer par e-mail</a>
+              <button type="button" id="copyQuoteBtn" class="btn btn-butter btn-sm">Copier pour Instagram</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Deep Cocoa Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo-row">
+          <img src="assets/logo.png" alt="Erdesia Food" width="40" height="40" />
+          <div>
+            <strong>ERDESIA FOOD</strong>
+            <span>Pâtisserie artisanale · Onex, Genève</span>
+          </div>
+        </div>
+        <p>Faits maison, sur commande. Options sans gluten et sans lactose.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="mailto:erdesiafood@gmail.com">erdesiafood@gmail.com</a>
+        <span>Réponses L–V · 09:00 – 17:00</span>
+        <span>Retrait à Onex sur RDV</span>
+      </div>
+
+      <div class="footer-col">
+        <h4>Réseaux</h4>
+        <a href="https://www.instagram.com/erdesiafood/" target="_blank" rel="noopener noreferrer">Instagram · @erdesiafood</a>
+        <a href="https://www.tiktok.com/@erdesiafood" target="_blank" rel="noopener noreferrer">TikTok · @erdesiafood</a>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>© 2026 Erdesia Food — Onex, Genève. Tous droits réservés.</span>
+      <span class="shift-credit">Maquette de démonstration conçue par Shift Studio</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
