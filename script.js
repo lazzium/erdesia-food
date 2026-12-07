@@ -1,33 +1,42 @@
 // Pricing tiers from Erdesia Food's real CHF catalog
 const PRICING_TIERS = {
   tier1: {
-    note: 'Gâteaux sur 1 étage · Base génoise + fourrage + décor simple',
+    short: '1 étage',
+    label: 'Layer Cake · 1 étage',
+    twoTiers: false,
+    note: 'Gâteaux sur 1 étage · Cliquez sur votre nombre de parts :',
     rows: [
-      { parts: '6 à 8 personnes', price: 'dès CHF 70' },
-      { parts: '10 personnes', price: 'dès CHF 85' },
-      { parts: '15 personnes', price: 'dès CHF 120' },
-      { parts: '20 personnes', price: 'dès CHF 160' },
-      { parts: '30 personnes', price: 'dès CHF 230' }
+      { parts: '6 à 8 personnes', count: 8, base: 70, price: 'dès CHF 70' },
+      { parts: '10 personnes', count: 10, base: 85, price: 'dès CHF 85' },
+      { parts: '15 personnes', count: 15, base: 120, price: 'dès CHF 120' },
+      { parts: '20 personnes', count: 20, base: 160, price: 'dès CHF 160' },
+      { parts: '30 personnes', count: 30, base: 230, price: 'dès CHF 230' }
     ]
   },
   tier2fake: {
-    note: '2 étages dont 1 factice (le haut est un décor ; parts comptées sur le bas)',
+    short: '2 étages (1 factice)',
+    label: 'Layer Cake · 2 étages (1 factice)',
+    twoTiers: true,
+    note: '2 étages dont 1 factice (le haut est un décor) · Cliquez sur vos parts :',
     rows: [
-      { parts: '6 à 8 personnes', price: 'dès CHF 110' },
-      { parts: '10 à 12 personnes', price: 'dès CHF 125' },
-      { parts: '15 personnes', price: 'dès CHF 160' },
-      { parts: '20 personnes', price: 'dès CHF 200' },
-      { parts: '30 personnes', price: 'dès CHF 270' }
+      { parts: '6 à 8 personnes', count: 8, base: 110, price: 'dès CHF 110' },
+      { parts: '10 à 12 personnes', count: 12, base: 125, price: 'dès CHF 125' },
+      { parts: '15 personnes', count: 15, base: 160, price: 'dès CHF 160' },
+      { parts: '20 personnes', count: 20, base: 200, price: 'dès CHF 200' },
+      { parts: '30 personnes', count: 30, base: 270, price: 'dès CHF 270' }
     ]
   },
   tier2real: {
-    note: '2 étages entièrement comestibles · Au-delà de 80 parts : sur devis',
+    short: '2 étages comestibles',
+    label: 'Layer Cake · 2 étages comestibles',
+    twoTiers: true,
+    note: '2 étages entièrement comestibles · Cliquez sur vos parts :',
     rows: [
-      { parts: '40 personnes', price: 'dès CHF 280' },
-      { parts: '50 personnes', price: 'dès CHF 335' },
-      { parts: '60 personnes', price: 'dès CHF 390' },
-      { parts: '70 personnes', price: 'dès CHF 445' },
-      { parts: '80 personnes', price: 'dès CHF 495' }
+      { parts: '40 personnes', count: 40, base: 280, price: 'dès CHF 280' },
+      { parts: '50 personnes', count: 50, base: 335, price: 'dès CHF 335' },
+      { parts: '60 personnes', count: 60, base: 390, price: 'dès CHF 390' },
+      { parts: '70 personnes', count: 70, base: 445, price: 'dès CHF 445' },
+      { parts: '80 personnes', count: 80, base: 495, price: 'dès CHF 495' }
     ]
   }
 };
@@ -174,7 +183,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 5. Layer Cake flavor & supplement configurator state
+  // 5. Layer Cake flavor, format & supplement configurator state
   const GENOISE_COLORS = {
     vanille: '#F4D799',
     chocolat: '#6A3B2B',
@@ -191,29 +200,32 @@ document.addEventListener('DOMContentLoaded', () => {
     blanc: { cream: '#F8F2E4', drip: '#FBF8F0' }
   };
 
-  const TIER_META = {
-    tier1: { label: 'Layer Cake · 1 étage', base: 70, twoTiers: false },
-    tier2fake: { label: 'Layer Cake · 2 étages (1 factice)', base: 110, twoTiers: true },
-    tier2real: { label: 'Layer Cake · 2 étages comestibles', base: 280, twoTiers: true }
-  };
-
   const state = {
     tier: 'tier1',
+    rowIndex: 0,
+    partsCount: 8,
+    partsLabel: '6 à 8 personnes',
+    basePrice: 70,
     genoise: 'Génoise vanille (Inclus)',
+    genoiseShort: 'Génoise vanille',
     genoiseCost: 0,
     fourrage: 'Crème mascarpone vanille',
-    garnitures: [],
-    garnitureCost: 0,
-    decors: [],
+    garnitures: [], // { label, short, cost, perPart }
+    decors: [], // { label, short, cost }
     dietSpecial: false
   };
 
   const summaryText = document.getElementById('summaryText');
   const summaryEstimate = document.getElementById('summaryEstimate');
+  const summaryBreakdown = document.getElementById('summaryBreakdown');
   const dietToggle = document.getElementById('dietToggle');
   const liveTierTitle = document.getElementById('liveTierTitle');
   const livePreviewPrice = document.getElementById('livePreviewPrice');
   const livePreviewTags = document.getElementById('livePreviewTags');
+  const priceBreakdown = document.getElementById('priceBreakdown');
+  const dockPrice = document.getElementById('dockPrice');
+  const dockMeta = document.getElementById('dockMeta');
+
   const cakeSponges = document.querySelectorAll('#liveCakeSvg .cake-sponge');
   const cakeCreams = document.querySelectorAll('#liveCakeSvg .cake-cream');
   const cakeDrips = document.querySelectorAll('#liveCakeSvg .cake-drip');
@@ -226,7 +238,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const decMeringues = document.getElementById('decMeringues');
   const decFigurine = document.getElementById('decFigurine');
   const decPrint = document.getElementById('decPrint');
-  let lastEstimateText = '';
+  let lastTotalLabel = '';
+
+  function formatChf(value) {
+    return Number.isInteger(value) ? String(value) : value.toFixed(2).replace('.', ',');
+  }
 
   function triggerPop(el, className, duration = 360) {
     if (!el || prefersReducedMotion) return;
@@ -236,10 +252,10 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(() => el.classList.remove(className), duration);
   }
 
-  function updateLiveCakePreview(totalMin, animatePrice) {
-    const tierInfo = TIER_META[state.tier] || TIER_META.tier1;
+  function updateLiveCakePreview(totalLabel, breakdownStr, animatePrice) {
+    const tierInfo = PRICING_TIERS[state.tier] || PRICING_TIERS.tier1;
     if (liveTierTitle) {
-      liveTierTitle.textContent = tierInfo.label;
+      liveTierTitle.textContent = `${tierInfo.label} (${state.partsLabel})`;
     }
     if (cakeTier2) {
       cakeTier2.classList.toggle('is-active', tierInfo.twoTiers);
@@ -265,7 +281,7 @@ document.addEventListener('DOMContentLoaded', () => {
     cakeDrips.forEach((el) => el.setAttribute('fill', palette.drip));
 
     // Garnitures
-    const garnJoined = state.garnitures.join(' ').toLowerCase();
+    const garnJoined = state.garnitures.map((g) => g.label).join(' ').toLowerCase();
     if (topFruits) {
       topFruits.classList.toggle('is-active', garnJoined.includes('fruits') || garnJoined.includes('curd'));
     }
@@ -280,35 +296,35 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Decoration supplements
-    const decorJoined = state.decors.join(' ').toLowerCase();
+    const decorJoined = state.decors.map((d) => d.label).join(' ').toLowerCase();
     if (decTopper) decTopper.classList.toggle('is-active', decorJoined.includes('topper'));
     if (decMacarons) decMacarons.classList.toggle('is-active', decorJoined.includes('macarons'));
     if (decMeringues) decMeringues.classList.toggle('is-active', decorJoined.includes('meringues'));
     if (decFigurine) decFigurine.classList.toggle('is-active', decorJoined.includes('figurine'));
     if (decPrint) decPrint.classList.toggle('is-active', decorJoined.includes('impression'));
 
-    // Price pill
-    const priceLabel = `dès CHF ${totalMin}`;
     if (livePreviewPrice) {
-      livePreviewPrice.textContent = priceLabel;
-      if (animatePrice && lastEstimateText && lastEstimateText !== `Base ${priceLabel}`) {
+      livePreviewPrice.textContent = totalLabel;
+      if (animatePrice && lastTotalLabel && lastTotalLabel !== totalLabel) {
         triggerPop(livePreviewPrice, 'is-bumping', 400);
       }
     }
+    if (priceBreakdown) {
+      priceBreakdown.textContent = breakdownStr;
+    }
 
-    // Live pills list
     if (livePreviewTags) {
       livePreviewTags.innerHTML = '';
       const addTag = (label, variant = '') => {
         const span = document.createElement('span');
         span.className = `preview-tag${variant ? ` preview-tag--${variant}` : ''}`;
-        span.textContent = label.replace(/\s*\([^)]*\)/g, '');
+        span.textContent = label;
         livePreviewTags.appendChild(span);
       };
-      addTag(state.genoise, 'accent');
+      addTag(state.genoiseShort, 'accent');
       addTag(state.fourrage);
-      state.garnitures.forEach((g) => addTag(g));
-      state.decors.forEach((d) => addTag(d, 'accent'));
+      state.garnitures.forEach((g) => addTag(g.short));
+      state.decors.forEach((d) => addTag(d.short, 'accent'));
       if (state.dietSpecial) {
         addTag('Sans gluten / lactose (+10 %)', 'diet');
       }
@@ -316,36 +332,78 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function updateConfiguratorSummary(animatePrice = true) {
-    const tierInfo = TIER_META[state.tier] || TIER_META.tier1;
-    const parts = [
-      tierInfo.twoTiers ? tierInfo.label : null,
+    const tierInfo = PRICING_TIERS[state.tier] || PRICING_TIERS.tier1;
+
+    // Exact itemized CHF math
+    const breakdownParts = [`Base ${state.partsLabel} (CHF ${state.basePrice})`];
+    let subtotal = state.basePrice;
+
+    if (state.genoiseCost > 0) {
+      subtotal += state.genoiseCost;
+      breakdownParts.push(`${state.genoiseShort} (+${state.genoiseCost})`);
+    }
+
+    state.garnitures.forEach((g) => {
+      if (g.perPart > 0) {
+        const extra = Math.round(state.partsCount * g.perPart * 100) / 100;
+        subtotal += extra;
+        breakdownParts.push(`${g.short} (+${formatChf(extra)})`);
+      } else if (g.cost > 0) {
+        subtotal += g.cost;
+        breakdownParts.push(`${g.short} (+${g.cost})`);
+      }
+    });
+
+    state.decors.forEach((d) => {
+      if (d.cost > 0) {
+        subtotal += d.cost;
+        breakdownParts.push(`${d.short} (+${d.cost})`);
+      }
+    });
+
+    let total = subtotal;
+    if (state.dietSpecial) {
+      const dietFee = Math.round(subtotal * 0.1);
+      total = subtotal + dietFee;
+      breakdownParts.push(`Sans gluten/lactose +10 % (+${dietFee})`);
+    }
+
+    const totalLabel = `dès CHF ${formatChf(total)}`;
+    const breakdownStr = `${breakdownParts.join(' + ')} = CHF ${formatChf(total)}`;
+
+    const textParts = [
+      `${tierInfo.label} (${state.partsLabel})`,
       state.genoise,
       state.fourrage
-    ].filter(Boolean);
-
+    ];
     if (state.garnitures.length) {
-      parts.push(`Garnitures : ${state.garnitures.join(', ')}`);
+      textParts.push(`Garnitures : ${state.garnitures.map((g) => g.label).join(', ')}`);
     }
     if (state.decors.length) {
-      parts.push(`Décor : ${state.decors.join(', ')}`);
+      textParts.push(`Décor : ${state.decors.map((d) => d.label).join(', ')}`);
     }
     if (state.dietSpecial) {
-      parts.push('Option sans gluten / sans lactose (+10 %)');
+      textParts.push('Option sans gluten / sans lactose (+10 %)');
     }
 
-    summaryText.textContent = parts.join(' · ');
+    summaryText.textContent = textParts.join(' · ');
+    summaryEstimate.textContent = totalLabel;
+    if (summaryBreakdown) {
+      summaryBreakdown.textContent = breakdownStr;
+    }
+    if (dockPrice) {
+      dockPrice.textContent = totalLabel;
+    }
+    if (dockMeta) {
+      dockMeta.textContent = `${tierInfo.short} · ${state.partsLabel}`;
+    }
 
-    const baseMin = tierInfo.base + state.genoiseCost + state.garnitureCost;
-    const totalMin = state.dietSpecial ? Math.round(baseMin * 1.1) : baseMin;
-    const nextText = `Base dès CHF ${totalMin}`;
-    summaryEstimate.textContent = nextText;
+    updateLiveCakePreview(totalLabel, breakdownStr, animatePrice);
 
-    updateLiveCakePreview(totalMin, animatePrice);
-
-    if (animatePrice && lastEstimateText && lastEstimateText !== nextText) {
+    if (animatePrice && lastTotalLabel && lastTotalLabel !== totalLabel) {
       triggerPop(summaryEstimate, 'is-bumping', 400);
     }
-    lastEstimateText = nextText;
+    lastTotalLabel = totalLabel;
   }
 
   document.querySelectorAll('.flavor-options').forEach((groupEl) => {
@@ -358,8 +416,10 @@ document.addEventListener('DOMContentLoaded', () => {
           groupEl.querySelectorAll('.flavor-option').forEach((b) => b.classList.remove('is-selected'));
           btn.classList.add('is-selected');
           const cost = Number(btn.dataset.cost || 0);
+          const shortName = btn.querySelector('span')?.textContent?.trim() || btn.dataset.value;
           if (group === 'genoise') {
             state.genoise = btn.dataset.value;
+            state.genoiseShort = shortName;
             state.genoiseCost = cost;
           } else if (group === 'fourrage') {
             state.fourrage = btn.dataset.value;
@@ -367,8 +427,12 @@ document.addEventListener('DOMContentLoaded', () => {
         } else {
           btn.classList.toggle('is-selected');
           const selectedBtns = Array.from(groupEl.querySelectorAll('.flavor-option.is-selected'));
-          state.garnitures = selectedBtns.map((b) => b.dataset.value);
-          state.garnitureCost = selectedBtns.reduce((sum, b) => sum + Number(b.dataset.cost || 0), 0);
+          state.garnitures = selectedBtns.map((b) => ({
+            label: b.dataset.value,
+            short: b.querySelector('span')?.textContent?.trim() || b.dataset.value,
+            cost: Number(b.dataset.cost || 0),
+            perPart: Number(b.dataset.perPart || 0)
+          }));
         }
         triggerPop(btn, 'is-popping', 280);
         updateConfiguratorSummary(true);
@@ -379,9 +443,11 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.supplement-chip').forEach((chip) => {
     chip.addEventListener('click', () => {
       chip.classList.toggle('is-selected');
-      state.decors = Array.from(document.querySelectorAll('.supplement-chip.is-selected')).map(
-        (c) => c.dataset.value
-      );
+      state.decors = Array.from(document.querySelectorAll('.supplement-chip.is-selected')).map((c) => ({
+        label: c.dataset.value,
+        short: c.querySelector('.sup-name')?.textContent?.trim() || c.dataset.value,
+        cost: Number(c.dataset.cost || 0)
+      }));
       triggerPop(chip, 'is-popping', 280);
       updateConfiguratorSummary(true);
     });
@@ -394,19 +460,45 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 6. Pricing tier tabs
+  // 6. Interactive Pricing Tier & Serving-Size Selector
   const pricingList = document.getElementById('pricingList');
   function renderPricingTier(tierKey) {
     const tier = PRICING_TIERS[tierKey];
     if (!tier || !pricingList) return;
-    pricingList.innerHTML =
-      `<p class="pricing-tier-note">${tier.note}</p>` +
-      tier.rows
-        .map(
-          (row, idx) =>
-            `<div class="pricing-row row-enter" style="animation-delay:${idx * 45}ms"><span>${row.parts}</span><strong>${row.price}</strong></div>`
-        )
-        .join('');
+    pricingList.innerHTML = '';
+
+    const noteEl = document.createElement('p');
+    noteEl.className = 'pricing-tier-note';
+    noteEl.textContent = tier.note;
+    pricingList.appendChild(noteEl);
+
+    tier.rows.forEach((row, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `pricing-row row-enter${idx === state.rowIndex ? ' is-selected' : ''}`;
+      btn.style.animationDelay = `${idx * 40}ms`;
+
+      const span = document.createElement('span');
+      span.textContent = row.parts;
+      const strong = document.createElement('strong');
+      strong.textContent = row.price;
+
+      btn.appendChild(span);
+      btn.appendChild(strong);
+
+      btn.addEventListener('click', () => {
+        state.rowIndex = idx;
+        state.partsCount = row.count;
+        state.partsLabel = row.parts;
+        state.basePrice = row.base;
+        pricingList.querySelectorAll('.pricing-row').forEach((r) => r.classList.remove('is-selected'));
+        btn.classList.add('is-selected');
+        triggerPop(btn, 'is-popping', 260);
+        updateConfiguratorSummary(true);
+      });
+
+      pricingList.appendChild(btn);
+    });
   }
 
   document.querySelectorAll('.pricing-tab').forEach((tab) => {
@@ -417,8 +509,16 @@ document.addEventListener('DOMContentLoaded', () => {
       });
       tab.classList.add('is-active');
       tab.setAttribute('aria-selected', 'true');
-      state.tier = tab.dataset.tier || 'tier1';
-      renderPricingTier(state.tier);
+
+      const nextTierKey = tab.dataset.tier || 'tier1';
+      const nextTier = PRICING_TIERS[nextTierKey] || PRICING_TIERS.tier1;
+      state.tier = nextTierKey;
+      state.rowIndex = 0;
+      state.partsCount = nextTier.rows[0].count;
+      state.partsLabel = nextTier.rows[0].parts;
+      state.basePrice = nextTier.rows[0].base;
+
+      renderPricingTier(nextTierKey);
       updateConfiguratorSummary(true);
     });
   });
@@ -426,8 +526,50 @@ document.addEventListener('DOMContentLoaded', () => {
   renderPricingTier('tier1');
   updateConfiguratorSummary(false);
 
-  // 7. Pre-fill quote form from Creations or Layer Cake configurator
+  // 7. Floating Atelier Mini-Dock (shows only inside #atelier when #cakePreviewBar is above viewport)
+  const atelierSection = document.getElementById('atelier');
+  const cakePreviewBar = document.getElementById('cakePreviewBar');
+  const atelierDock = document.getElementById('atelierDock');
+  const dockPreviewBtn = document.getElementById('dockPreviewBtn');
+
+  if (atelierSection && cakePreviewBar && atelierDock) {
+    let atelierInView = false;
+    let previewAboveView = false;
+
+    const syncDockVisibility = () => {
+      atelierDock.classList.toggle('is-visible', atelierInView && previewAboveView);
+    };
+
+    if ('IntersectionObserver' in window) {
+      const atelierObs = new IntersectionObserver(
+        (entries) => {
+          atelierInView = entries[0]?.isIntersecting || false;
+          syncDockVisibility();
+        },
+        { threshold: 0.05 }
+      );
+      const previewObs = new IntersectionObserver(
+        (entries) => {
+          const entry = entries[0];
+          previewAboveView = entry ? !entry.isIntersecting && entry.boundingClientRect.bottom < 80 : false;
+          syncDockVisibility();
+        },
+        { threshold: 0 }
+      );
+      atelierObs.observe(atelierSection);
+      previewObs.observe(cakePreviewBar);
+    }
+
+    if (dockPreviewBtn) {
+      dockPreviewBtn.addEventListener('click', () => {
+        cakePreviewBar.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    }
+  }
+
+  // 8. Pre-fill quote form from Creations or Layer Cake configurator
   const creationSelect = document.getElementById('creationType');
+  const guestsInput = document.getElementById('guests');
   const flavorsInput = document.getElementById('flavorsInput');
   const devisSection = document.getElementById('devis');
 
@@ -443,26 +585,27 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const applySelectionBtn = document.getElementById('applySelectionBtn');
   const liveApplyBtn = document.getElementById('liveApplyBtn');
+  const dockApplyBtn = document.getElementById('dockApplyBtn');
 
   function applyCakeSelectionToQuote() {
     if (creationSelect) {
       creationSelect.value = 'Layer cake';
     }
+    if (guestsInput) {
+      guestsInput.value = state.partsLabel;
+    }
     if (flavorsInput) {
-      flavorsInput.value = summaryText.textContent;
+      flavorsInput.value = `${summaryText.textContent} (${summaryEstimate.textContent})`;
     }
     devisSection?.scrollIntoView({ behavior: 'smooth' });
     triggerPop(flavorsInput, 'field-flash', 950);
   }
 
-  if (applySelectionBtn) {
-    applySelectionBtn.addEventListener('click', applyCakeSelectionToQuote);
-  }
-  if (liveApplyBtn) {
-    liveApplyBtn.addEventListener('click', applyCakeSelectionToQuote);
-  }
+  if (applySelectionBtn) applySelectionBtn.addEventListener('click', applyCakeSelectionToQuote);
+  if (liveApplyBtn) liveApplyBtn.addEventListener('click', applyCakeSelectionToQuote);
+  if (dockApplyBtn) dockApplyBtn.addEventListener('click', applyCakeSelectionToQuote);
 
-  // 8. Quote Form handling
+  // 9. Quote Form handling
   const quoteForm = document.getElementById('quoteForm');
   const formError = document.getElementById('formError');
   const quoteResult = document.getElementById('quoteResult');
@@ -481,7 +624,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const phone = document.getElementById('phone').value.trim();
       const creationType = creationSelect.value;
       const eventDate = document.getElementById('eventDate').value;
-      const guests = document.getElementById('guests').value.trim();
+      const guests = guestsInput.value.trim();
       const flavors = flavorsInput.value.trim();
       const details = document.getElementById('detailsInput').value.trim();
       const termsAccepted = document.getElementById('termsCheck').checked;

@@ -764,25 +764,34 @@ h3, h4 {
   gap: 0.55rem;
 }
 
-/* Crimson Marquee Ribbon (Ref 2) */
+/* Crimson Marquee Ribbon (Seamless 2-Group Loop) */
 .marquee-bar {
   background-color: var(--crimson);
   color: var(--cream-light);
   border-block: 3px solid var(--cocoa);
   overflow: hidden;
+  contain: layout paint;
   padding-block: 0.8rem;
   white-space: nowrap;
 }
 
 .marquee-track {
-  display: inline-flex;
-  align-items: center;
-  gap: 1.35rem;
+  display: flex;
+  width: max-content;
+  will-change: transform;
   font-family: var(--font-display);
   font-size: 1.1rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  animation: marqueeScroll 26s linear infinite;
+  animation: marqueeScroll 24s linear infinite;
+}
+
+.marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  padding-right: 1.4rem;
+  flex-shrink: 0;
 }
 
 .marquee-bar:hover .marquee-track {
@@ -790,8 +799,8 @@ h3, h4 {
 }
 
 @keyframes marqueeScroll {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -806,21 +815,18 @@ h3, h4 {
   overflow-x: clip;
 }
 
-/* Sticky Live Visual Cake Preview */
+/* Live Visual Cake Preview Studio (In-flow, zero sticky jitter) */
 .cake-preview-bar {
-  position: sticky;
-  top: 76px;
-  z-index: 30;
   display: grid;
-  grid-template-columns: 165px 1fr;
+  grid-template-columns: 180px 1fr;
   align-items: center;
-  gap: 1.25rem;
+  gap: 1.35rem;
   background-color: var(--cocoa);
   color: var(--cream-light);
   border: 2.5px solid var(--cocoa);
   border-radius: var(--radius-md);
-  padding: 0.9rem 1.25rem;
-  margin-bottom: 1.5rem;
+  padding: 1rem 1.35rem;
+  margin-bottom: 1.65rem;
   box-shadow: 5px 6px 0 var(--crimson);
 }
 
@@ -828,14 +834,14 @@ h3, h4 {
   background-color: var(--cream);
   border: 2px solid var(--cream-light);
   border-radius: 14px;
-  padding: 0.35rem;
+  padding: 0.4rem;
   display: grid;
   place-items: center;
 }
 
 .cake-visual-stage svg {
   width: 100%;
-  max-width: 150px;
+  max-width: 162px;
   height: auto;
   display: block;
 }
@@ -848,16 +854,12 @@ h3, h4 {
 
 .cake-addon {
   opacity: 0;
-  transform: translateY(-6px) scale(0.9);
-  transform-box: fill-box;
-  transform-origin: center;
-  transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.25s ease;
   pointer-events: none;
 }
 
 .cake-addon.is-active {
   opacity: 1;
-  transform: translateY(0) scale(1);
 }
 
 .cake-preview-info {
@@ -947,6 +949,16 @@ h3, h4 {
   color: var(--cocoa);
   border-color: var(--blush);
   font-weight: 700;
+}
+
+.preview-breakdown,
+.summary-breakdown {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  line-height: 1.45;
+  color: var(--butter);
+  opacity: 0.94;
 }
 
 .flavor-columns {
@@ -1199,10 +1211,23 @@ h3, h4 {
   padding: 0.62rem 0.78rem;
   border-radius: var(--radius-sm);
   background-color: var(--cream);
-  border: 1.5px solid rgba(52, 23, 23, 0.2);
+  border: 2px solid rgba(52, 23, 23, 0.2);
   display: flex;
   flex-direction: column;
   gap: 0.12rem;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.pricing-row:hover {
+  border-color: var(--cocoa);
+}
+
+.pricing-row.is-selected {
+  background-color: var(--butter);
+  border-color: var(--cocoa);
+  box-shadow: 2px 2px 0 var(--cocoa);
 }
 
 .pricing-row span {
@@ -1214,6 +1239,63 @@ h3, h4 {
   font-family: var(--font-mono);
   font-size: 0.88rem;
   color: var(--cocoa);
+}
+
+/* Floating Bottom Mini-Dock */
+.atelier-dock {
+  position: fixed;
+  left: 50%;
+  bottom: 14px;
+  width: min(560px, calc(100% - 1.5rem));
+  z-index: 45;
+  background-color: var(--cocoa);
+  color: var(--cream-light);
+  border: 2px solid var(--cream-light);
+  border-radius: 999px;
+  padding: 0.55rem 0.7rem 0.55rem 1.15rem;
+  box-shadow: 0 14px 32px rgba(52, 23, 23, 0.34);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  transform: translate(-50%, 140%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+}
+
+.atelier-dock.is-visible {
+  transform: translate(-50%, 0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.dock-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.dock-price {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  color: var(--butter);
+  line-height: 1.1;
+}
+
+.dock-meta {
+  font-size: 0.75rem;
+  color: rgba(255, 253, 247, 0.85);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dock-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
 }
 
 .selection-summary {
@@ -1862,31 +1944,43 @@ h3, h4 {
     height: 38px;
   }
 
-  /* Cleaner, lighter mobile Hero */
+  /* Mobile 80vh Hero: cupcakes clearly visible at top, compact copy anchored at bottom */
   .hero {
-    min-height: auto;
-    padding-block: 1.5rem 1.85rem;
+    min-height: 80vh;
+    min-height: 80svh;
+    display: flex;
+    align-items: flex-end;
+    padding-block: 1.5rem 1.75rem;
+  }
+
+  .hero-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(40, 17, 17, 0.06) 0%,
+      rgba(40, 17, 17, 0.14) 38%,
+      rgba(40, 17, 17, 0.78) 68%,
+      rgba(40, 17, 17, 0.94) 100%
+    );
   }
 
   .hero-copy .speech-sticker {
-    margin-bottom: 0.75rem;
-    font-size: 0.72rem;
-    padding: 0.32rem 0.75rem;
+    margin-bottom: 0.65rem;
+    font-size: 0.7rem;
+    padding: 0.3rem 0.72rem;
   }
 
   .hero-title {
-    font-size: clamp(2rem, 8.4vw, 2.5rem);
+    font-size: clamp(2.05rem, 8.6vw, 2.55rem);
   }
 
   .hero-desc {
-    margin: 0.7rem 0 0.9rem;
+    margin: 0.6rem 0 1rem;
     font-size: 0.92rem;
   }
 
-  .hero-benefits {
-    margin-bottom: 1.15rem;
-    gap: 0.32rem;
-    font-size: 0.84rem;
+  .hero-benefits,
+  .hero-float-group {
+    display: none;
   }
 
   .hero-actions {
@@ -1900,58 +1994,34 @@ h3, h4 {
     font-size: 0.82rem;
   }
 
-  .hero-float-group {
-    display: none;
-  }
-
-  /* Compact sticky cake preview bar on mobile */
+  /* Clean in-flow cake preview studio on mobile */
   .cake-preview-bar {
-    top: 60px;
-    grid-template-columns: 76px 1fr;
-    gap: 0.7rem;
-    padding: 0.6rem 0.75rem;
-    box-shadow: 4px 4px 0 var(--crimson);
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+    padding: 0.9rem;
+    box-shadow: 4px 5px 0 var(--crimson);
   }
 
-  .cake-visual-stage {
-    padding: 0.2rem;
-    border-radius: 10px;
+  .cake-visual-stage svg {
+    max-width: 155px;
   }
 
   .preview-title-group strong {
-    font-size: 1.05rem;
-  }
-
-  .preview-eyebrow {
-    font-size: 0.62rem;
-  }
-
-  .preview-price {
-    font-size: 0.74rem;
-    padding: 0.22rem 0.55rem;
+    font-size: 1.15rem;
   }
 
   .preview-cta-group .btn-sm {
-    padding: 0.38rem 0.75rem;
+    padding: 0.45rem 0.85rem;
+    font-size: 0.76rem;
+  }
+
+  .atelier-dock {
+    padding: 0.48rem 0.6rem 0.48rem 0.95rem;
+  }
+
+  .dock-actions .btn-sm {
+    padding: 0.42rem 0.7rem;
     font-size: 0.72rem;
-  }
-
-  .preview-tags {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-    padding-bottom: 2px;
-  }
-
-  .preview-tags::-webkit-scrollbar {
-    display: none;
-  }
-
-  .preview-tag {
-    flex-shrink: 0;
-    font-size: 0.7rem;
-    padding: 0.18rem 0.52rem;
   }
 
   .tilted-gallery {
