@@ -815,143 +815,6 @@ h3, h4 {
   overflow-x: clip;
 }
 
-/* Live Visual Cake Preview Studio (In-flow, zero sticky jitter) */
-.cake-preview-bar {
-  display: grid;
-  grid-template-columns: 180px 1fr;
-  align-items: center;
-  gap: 1.35rem;
-  background-color: var(--cocoa);
-  color: var(--cream-light);
-  border: 2.5px solid var(--cocoa);
-  border-radius: var(--radius-md);
-  padding: 1rem 1.35rem;
-  margin-bottom: 1.65rem;
-  box-shadow: 5px 6px 0 var(--crimson);
-}
-
-.cake-visual-stage {
-  background-color: var(--cream);
-  border: 2px solid var(--cream-light);
-  border-radius: 14px;
-  padding: 0.4rem;
-  display: grid;
-  place-items: center;
-}
-
-.cake-visual-stage svg {
-  width: 100%;
-  max-width: 162px;
-  height: auto;
-  display: block;
-}
-
-.cake-sponge,
-.cake-cream,
-.cake-drip {
-  transition: fill 0.28s ease;
-}
-
-.cake-addon {
-  opacity: 0;
-  transition: opacity 0.25s ease;
-  pointer-events: none;
-}
-
-.cake-addon.is-active {
-  opacity: 1;
-}
-
-.cake-preview-info {
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-  min-width: 0;
-}
-
-.preview-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-}
-
-.preview-title-group {
-  display: flex;
-  flex-direction: column;
-}
-
-.preview-eyebrow {
-  font-size: 0.7rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--butter);
-}
-
-.preview-title-group strong {
-  font-family: var(--font-display);
-  font-size: 1.35rem;
-  letter-spacing: 0.02em;
-  line-height: 1.05;
-}
-
-.preview-cta-group {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-}
-
-.preview-price {
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  font-weight: 700;
-  padding: 0.35rem 0.78rem;
-  border-radius: 999px;
-  background-color: var(--crimson);
-  color: var(--cream-light);
-  border: 1.5px solid var(--cream-light);
-}
-
-.preview-price.is-bumping {
-  animation: priceBump 0.38s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.preview-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-}
-
-.preview-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  padding: 0.24rem 0.65rem;
-  border-radius: 999px;
-  background-color: rgba(255, 253, 247, 0.12);
-  border: 1px solid rgba(255, 253, 247, 0.24);
-  font-size: 0.76rem;
-  font-weight: 600;
-  color: var(--cream);
-}
-
-.preview-tag--accent {
-  background-color: var(--butter);
-  color: var(--cocoa);
-  border-color: var(--butter);
-  font-weight: 700;
-}
-
-.preview-tag--diet {
-  background-color: var(--blush);
-  color: var(--cocoa);
-  border-color: var(--blush);
-  font-weight: 700;
-}
-
-.preview-breakdown,
 .summary-breakdown {
   margin: 0;
   font-family: var(--font-mono);
@@ -1994,34 +1857,13 @@ h3, h4 {
     font-size: 0.82rem;
   }
 
-  /* Clean in-flow cake preview studio on mobile */
-  .cake-preview-bar {
-    grid-template-columns: 1fr;
-    gap: 0.85rem;
-    padding: 0.9rem;
-    box-shadow: 4px 5px 0 var(--crimson);
-  }
-
-  .cake-visual-stage svg {
-    max-width: 155px;
-  }
-
-  .preview-title-group strong {
-    font-size: 1.15rem;
-  }
-
-  .preview-cta-group .btn-sm {
-    padding: 0.45rem 0.85rem;
-    font-size: 0.76rem;
-  }
-
   .atelier-dock {
     padding: 0.48rem 0.6rem 0.48rem 0.95rem;
   }
 
   .dock-actions .btn-sm {
-    padding: 0.42rem 0.7rem;
-    font-size: 0.72rem;
+    padding: 0.42rem 0.82rem;
+    font-size: 0.74rem;
   }
 
   .tilted-gallery {

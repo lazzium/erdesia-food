@@ -285,117 +285,8 @@
             <h2 class="display-title title-crimson">COMPOSEZ VOTRE<br />LAYER CAKE</h2>
           </div>
           <p class="band-side-note">
-            Cliquez sur vos saveurs et décorations préférées : votre gâteau se compose en direct ci-dessous et pré-remplit votre devis.
+            Cliquez sur vos saveurs et décorations préférées : le tarif CHF s’ajuste en direct et pré-remplit votre devis.
           </p>
-        </div>
-
-        <!-- Live Visual Cake Preview Studio (In-flow, zero sticky jitter) -->
-        <div class="cake-preview-bar" id="cakePreviewBar" aria-live="polite">
-          <div class="cake-visual-stage" aria-hidden="true">
-            <svg id="liveCakeSvg" viewBox="0 0 220 215" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <!-- Golden Cake Topper -->
-              <g id="decTopper" class="cake-addon">
-                <line x1="94" y1="56" x2="94" y2="28" stroke="#341717" stroke-width="2.5" stroke-linecap="round" />
-                <line x1="126" y1="56" x2="126" y2="28" stroke="#341717" stroke-width="2.5" stroke-linecap="round" />
-                <rect x="72" y="8" width="76" height="22" rx="8" fill="#F6D052" stroke="#341717" stroke-width="2.5" />
-                <text x="110" y="23" text-anchor="middle" fill="#341717" font-family="Anton, sans-serif" font-size="11" letter-spacing="0.8">JOYEUX ANNIV</text>
-              </g>
-
-              <!-- Optional 2nd Tier -->
-              <g id="cakeTier2" class="cake-addon">
-                <rect x="68" y="54" width="84" height="44" rx="8" class="cake-sponge" fill="#F4D799" stroke="#341717" stroke-width="2.5" />
-                <rect x="68" y="73" width="84" height="7" class="cake-cream" fill="#FFFDF7" stroke="#341717" stroke-width="2" />
-                <path d="M68 60 C68 55 72 54 76 54 H144 C148 54 152 55 152 60 V66 C145 70 140 63 134 68 C127 73 120 63 112 69 C104 74 96 63 88 68 C80 72 74 64 68 67 Z" class="cake-drip" fill="#FFFDF7" stroke="#341717" stroke-width="2" />
-              </g>
-
-              <!-- Main Base Tier -->
-              <g id="cakeTier1">
-                <rect x="44" y="98" width="132" height="68" rx="10" class="cake-sponge" fill="#F4D799" stroke="#341717" stroke-width="2.5" />
-                <rect x="44" y="120" width="132" height="7.5" class="cake-cream" fill="#FFFDF7" stroke="#341717" stroke-width="2" />
-                <rect x="44" y="142" width="132" height="7.5" class="cake-cream" fill="#FFFDF7" stroke="#341717" stroke-width="2" />
-                <path d="M44 105 C44 99 49 98 54 98 H166 C171 98 176 99 176 105 V112 C168 117 160 107 151 114 C142 120 134 108 124 115 C115 121 105 107 95 114 C85 120 75 108 66 114 C58 119 50 110 44 113 Z" class="cake-drip" fill="#FFFDF7" stroke="#341717" stroke-width="2.2" />
-              </g>
-
-              <!-- Impression alimentaire medallion -->
-              <g id="decPrint" class="cake-addon">
-                <circle cx="110" cy="136" r="16" fill="#FAF1DF" stroke="#341717" stroke-width="2.2" />
-                <circle cx="110" cy="136" r="12" fill="#F8C4D4" stroke="#341717" stroke-width="1.5" />
-                <path d="M105 139 L110 131 L115 139 Z" fill="#C9263E" />
-                <circle cx="114" cy="132" r="2.2" fill="#F6D052" />
-              </g>
-
-              <!-- Garniture: Fruits frais / Coulis -->
-              <g id="topFruits" class="cake-addon">
-                <circle cx="76" cy="95" r="7" fill="#C9263E" stroke="#341717" stroke-width="2" />
-                <circle cx="90" cy="93" r="6" fill="#EE6330" stroke="#341717" stroke-width="2" />
-                <circle cx="105" cy="95" r="7" fill="#C9263E" stroke="#341717" stroke-width="2" />
-                <circle cx="122" cy="94" r="5.5" fill="#4E8B57" stroke="#341717" stroke-width="2" />
-                <circle cx="137" cy="95" r="6.5" fill="#C9263E" stroke="#341717" stroke-width="2" />
-              </g>
-
-              <!-- Garniture: Chocolat / Kinder / Ferrero -->
-              <g id="topChoco" class="cake-addon">
-                <rect x="70" y="87" width="12" height="10" rx="2" transform="rotate(-12 76 92)" fill="#5B3022" stroke="#341717" stroke-width="2" />
-                <circle cx="100" cy="93" r="6" fill="#C89347" stroke="#341717" stroke-width="2" />
-                <rect x="128" y="87" width="13" height="10" rx="2" transform="rotate(14 134 92)" fill="#341717" stroke="#FAF1DF" stroke-width="1.5" />
-              </g>
-
-              <!-- Garniture: Spéculoos / Pralin / Croquants -->
-              <g id="topCrumble" class="cake-addon">
-                <rect x="64" y="93" width="7" height="5" rx="1.5" transform="rotate(18 67 95)" fill="#D9822B" stroke="#341717" stroke-width="1.6" />
-                <rect x="111" y="92" width="7" height="5" rx="1.5" transform="rotate(-16 114 94)" fill="#E5BA32" stroke="#341717" stroke-width="1.6" />
-                <rect x="144" y="93" width="7" height="5" rx="1.5" transform="rotate(10 147 95)" fill="#D9822B" stroke="#341717" stroke-width="1.6" />
-              </g>
-
-              <!-- Décor: Macarons / Fleurs -->
-              <g id="decMacarons" class="cake-addon">
-                <g transform="translate(50, 82)">
-                  <rect x="0" y="0" width="22" height="6" rx="3" fill="#F8C4D4" stroke="#341717" stroke-width="1.8" />
-                  <rect x="1" y="6" width="20" height="3.5" rx="1.5" fill="#FFFDF7" stroke="#341717" stroke-width="1.4" />
-                  <rect x="0" y="9.5" width="22" height="6" rx="3" fill="#F8C4D4" stroke="#341717" stroke-width="1.8" />
-                </g>
-                <g transform="translate(150, 84)">
-                  <circle cx="8" cy="8" r="6" fill="#EE6330" stroke="#341717" stroke-width="1.8" />
-                  <circle cx="8" cy="8" r="2.5" fill="#F6D052" />
-                </g>
-              </g>
-
-              <!-- Décor: Meringues -->
-              <g id="decMeringues" class="cake-addon">
-                <path d="M56 164 L64 149 L72 164 Z" fill="#FFFDF7" stroke="#341717" stroke-width="2" stroke-linejoin="round" />
-                <path d="M148 164 L156 149 L164 164 Z" fill="#F8C4D4" stroke="#341717" stroke-width="2" stroke-linejoin="round" />
-              </g>
-
-              <!-- Décor: Figurine étoile -->
-              <g id="decFigurine" class="cake-addon">
-                <path d="M162 62 L165 69 L173 69 L167 74 L169 81 L162 77 L155 81 L157 74 L151 69 L159 69 Z" fill="#F6D052" stroke="#341717" stroke-width="2" stroke-linejoin="round" />
-              </g>
-
-              <!-- Cake Stand -->
-              <g id="cakeStand">
-                <rect x="30" y="166" width="160" height="8" rx="4" fill="#FAF1DF" stroke="#341717" stroke-width="2.5" />
-                <path d="M95 174 H125 L132 190 H88 Z" fill="#E5BA32" stroke="#341717" stroke-width="2.5" stroke-linejoin="round" />
-                <rect x="74" y="190" width="72" height="6" rx="3" fill="#FAF1DF" stroke="#341717" stroke-width="2.5" />
-              </g>
-            </svg>
-          </div>
-
-          <div class="cake-preview-info">
-            <div class="preview-head">
-              <div class="preview-title-group">
-                <span class="preview-eyebrow">Aperçu en direct</span>
-                <strong id="liveTierTitle">Layer Cake · 1 étage (6 à 8 pers.)</strong>
-              </div>
-              <div class="preview-cta-group">
-                <span class="preview-price" id="livePreviewPrice">dès CHF 70</span>
-                <button type="button" class="btn btn-butter btn-sm" id="liveApplyBtn">Valider →</button>
-              </div>
-            </div>
-            <div class="preview-tags" id="livePreviewTags">
-              <!-- Populated live by JS -->
-            </div>
-            <p class="preview-breakdown" id="priceBreakdown">Base 6 à 8 personnes (CHF 70) = CHF 70</p>
-          </div>
         </div>
 
         <!-- 3-Column Equal-Height Flavor Selector -->
@@ -574,14 +465,13 @@
         </div>
       </div>
 
-      <!-- Floating Bottom Mini-Dock (visible only when scrolling inside #atelier past #cakePreviewBar) -->
+      <!-- Floating Bottom Mini-Dock (visible inside #atelier) -->
       <div class="atelier-dock" id="atelierDock" aria-live="polite">
         <div class="dock-info">
           <strong class="dock-price" id="dockPrice">dès CHF 70</strong>
           <span class="dock-meta" id="dockMeta">1 étage · 6 à 8 pers.</span>
         </div>
         <div class="dock-actions">
-          <button type="button" class="btn btn-outline-light btn-sm" id="dockPreviewBtn">Aperçu ↑</button>
           <button type="button" class="btn btn-butter btn-sm" id="dockApplyBtn">Devis →</button>
         </div>
       </div>

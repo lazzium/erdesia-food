@@ -184,22 +184,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // 5. Layer Cake flavor, format & supplement configurator state
-  const GENOISE_COLORS = {
-    vanille: '#F4D799',
-    chocolat: '#6A3B2B',
-    citron: '#F6E06B',
-    coco: '#FBF5E6'
-  };
-
-  const FOURRAGE_COLORS = {
-    mascarpone: { cream: '#FFFDF7', drip: '#FFFDF7' },
-    ganache: { cream: '#532B1E', drip: '#462116' },
-    nutella: { cream: '#7A4326', drip: '#67361C' },
-    beurre: { cream: '#D6BE7B', drip: '#C6B97A' },
-    speculoos: { cream: '#D28B46', drip: '#B56F2E' },
-    blanc: { cream: '#F8F2E4', drip: '#FBF8F0' }
-  };
-
   const state = {
     tier: 'tier1',
     rowIndex: 0,
@@ -219,25 +203,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const summaryEstimate = document.getElementById('summaryEstimate');
   const summaryBreakdown = document.getElementById('summaryBreakdown');
   const dietToggle = document.getElementById('dietToggle');
-  const liveTierTitle = document.getElementById('liveTierTitle');
-  const livePreviewPrice = document.getElementById('livePreviewPrice');
-  const livePreviewTags = document.getElementById('livePreviewTags');
-  const priceBreakdown = document.getElementById('priceBreakdown');
   const dockPrice = document.getElementById('dockPrice');
   const dockMeta = document.getElementById('dockMeta');
-
-  const cakeSponges = document.querySelectorAll('#liveCakeSvg .cake-sponge');
-  const cakeCreams = document.querySelectorAll('#liveCakeSvg .cake-cream');
-  const cakeDrips = document.querySelectorAll('#liveCakeSvg .cake-drip');
-  const cakeTier2 = document.getElementById('cakeTier2');
-  const topFruits = document.getElementById('topFruits');
-  const topChoco = document.getElementById('topChoco');
-  const topCrumble = document.getElementById('topCrumble');
-  const decTopper = document.getElementById('decTopper');
-  const decMacarons = document.getElementById('decMacarons');
-  const decMeringues = document.getElementById('decMeringues');
-  const decFigurine = document.getElementById('decFigurine');
-  const decPrint = document.getElementById('decPrint');
   let lastTotalLabel = '';
 
   function formatChf(value) {
@@ -250,85 +217,6 @@ document.addEventListener('DOMContentLoaded', () => {
     void el.offsetWidth;
     el.classList.add(className);
     setTimeout(() => el.classList.remove(className), duration);
-  }
-
-  function updateLiveCakePreview(totalLabel, breakdownStr, animatePrice) {
-    const tierInfo = PRICING_TIERS[state.tier] || PRICING_TIERS.tier1;
-    if (liveTierTitle) {
-      liveTierTitle.textContent = `${tierInfo.label} (${state.partsLabel})`;
-    }
-    if (cakeTier2) {
-      cakeTier2.classList.toggle('is-active', tierInfo.twoTiers);
-    }
-
-    // Sponge color
-    const genLower = state.genoise.toLowerCase();
-    let spongeFill = GENOISE_COLORS.vanille;
-    if (genLower.includes('chocolat')) spongeFill = GENOISE_COLORS.chocolat;
-    else if (genLower.includes('citron')) spongeFill = GENOISE_COLORS.citron;
-    else if (genLower.includes('coco')) spongeFill = GENOISE_COLORS.coco;
-    cakeSponges.forEach((el) => el.setAttribute('fill', spongeFill));
-
-    // Filling & drip color
-    const fourLower = state.fourrage.toLowerCase();
-    let palette = FOURRAGE_COLORS.mascarpone;
-    if (fourLower.includes('ganache')) palette = FOURRAGE_COLORS.ganache;
-    else if (fourLower.includes('nutella')) palette = FOURRAGE_COLORS.nutella;
-    else if (fourLower.includes('beurre')) palette = FOURRAGE_COLORS.beurre;
-    else if (fourLower.includes('spéculoos')) palette = FOURRAGE_COLORS.speculoos;
-    else if (fourLower.includes('blanc')) palette = FOURRAGE_COLORS.blanc;
-    cakeCreams.forEach((el) => el.setAttribute('fill', palette.cream));
-    cakeDrips.forEach((el) => el.setAttribute('fill', palette.drip));
-
-    // Garnitures
-    const garnJoined = state.garnitures.map((g) => g.label).join(' ').toLowerCase();
-    if (topFruits) {
-      topFruits.classList.toggle('is-active', garnJoined.includes('fruits') || garnJoined.includes('curd'));
-    }
-    if (topChoco) {
-      topChoco.classList.toggle('is-active', garnJoined.includes('nutella') || garnJoined.includes('ferrero'));
-    }
-    if (topCrumble) {
-      topCrumble.classList.toggle(
-        'is-active',
-        garnJoined.includes('spéculoos') || garnJoined.includes('pralin') || garnJoined.includes('croquants')
-      );
-    }
-
-    // Decoration supplements
-    const decorJoined = state.decors.map((d) => d.label).join(' ').toLowerCase();
-    if (decTopper) decTopper.classList.toggle('is-active', decorJoined.includes('topper'));
-    if (decMacarons) decMacarons.classList.toggle('is-active', decorJoined.includes('macarons'));
-    if (decMeringues) decMeringues.classList.toggle('is-active', decorJoined.includes('meringues'));
-    if (decFigurine) decFigurine.classList.toggle('is-active', decorJoined.includes('figurine'));
-    if (decPrint) decPrint.classList.toggle('is-active', decorJoined.includes('impression'));
-
-    if (livePreviewPrice) {
-      livePreviewPrice.textContent = totalLabel;
-      if (animatePrice && lastTotalLabel && lastTotalLabel !== totalLabel) {
-        triggerPop(livePreviewPrice, 'is-bumping', 400);
-      }
-    }
-    if (priceBreakdown) {
-      priceBreakdown.textContent = breakdownStr;
-    }
-
-    if (livePreviewTags) {
-      livePreviewTags.innerHTML = '';
-      const addTag = (label, variant = '') => {
-        const span = document.createElement('span');
-        span.className = `preview-tag${variant ? ` preview-tag--${variant}` : ''}`;
-        span.textContent = label;
-        livePreviewTags.appendChild(span);
-      };
-      addTag(state.genoiseShort, 'accent');
-      addTag(state.fourrage);
-      state.garnitures.forEach((g) => addTag(g.short));
-      state.decors.forEach((d) => addTag(d.short, 'accent'));
-      if (state.dietSpecial) {
-        addTag('Sans gluten / lactose (+10 %)', 'diet');
-      }
-    }
   }
 
   function updateConfiguratorSummary(animatePrice = true) {
@@ -395,10 +283,8 @@ document.addEventListener('DOMContentLoaded', () => {
       dockPrice.textContent = totalLabel;
     }
     if (dockMeta) {
-      dockMeta.textContent = `${tierInfo.short} · ${state.partsLabel}`;
+      dockMeta.textContent = `${tierInfo.short} · ${state.partsLabel} · ${state.genoiseShort}`;
     }
-
-    updateLiveCakePreview(totalLabel, breakdownStr, animatePrice);
 
     if (animatePrice && lastTotalLabel && lastTotalLabel !== totalLabel) {
       triggerPop(summaryEstimate, 'is-bumping', 400);
@@ -526,45 +412,19 @@ document.addEventListener('DOMContentLoaded', () => {
   renderPricingTier('tier1');
   updateConfiguratorSummary(false);
 
-  // 7. Floating Atelier Mini-Dock (shows only inside #atelier when #cakePreviewBar is above viewport)
+  // 7. Floating Atelier Mini-Dock (visible whenever #atelier is in view)
   const atelierSection = document.getElementById('atelier');
-  const cakePreviewBar = document.getElementById('cakePreviewBar');
   const atelierDock = document.getElementById('atelierDock');
-  const dockPreviewBtn = document.getElementById('dockPreviewBtn');
 
-  if (atelierSection && cakePreviewBar && atelierDock) {
-    let atelierInView = false;
-    let previewAboveView = false;
-
-    const syncDockVisibility = () => {
-      atelierDock.classList.toggle('is-visible', atelierInView && previewAboveView);
-    };
-
-    if ('IntersectionObserver' in window) {
-      const atelierObs = new IntersectionObserver(
-        (entries) => {
-          atelierInView = entries[0]?.isIntersecting || false;
-          syncDockVisibility();
-        },
-        { threshold: 0.05 }
-      );
-      const previewObs = new IntersectionObserver(
-        (entries) => {
-          const entry = entries[0];
-          previewAboveView = entry ? !entry.isIntersecting && entry.boundingClientRect.bottom < 80 : false;
-          syncDockVisibility();
-        },
-        { threshold: 0 }
-      );
-      atelierObs.observe(atelierSection);
-      previewObs.observe(cakePreviewBar);
-    }
-
-    if (dockPreviewBtn) {
-      dockPreviewBtn.addEventListener('click', () => {
-        cakePreviewBar.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      });
-    }
+  if (atelierSection && atelierDock && 'IntersectionObserver' in window) {
+    const atelierObs = new IntersectionObserver(
+      (entries) => {
+        const isVisible = entries[0]?.isIntersecting || false;
+        atelierDock.classList.toggle('is-visible', isVisible);
+      },
+      { threshold: 0.08 }
+    );
+    atelierObs.observe(atelierSection);
   }
 
   // 8. Pre-fill quote form from Creations or Layer Cake configurator
@@ -584,7 +444,6 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   const applySelectionBtn = document.getElementById('applySelectionBtn');
-  const liveApplyBtn = document.getElementById('liveApplyBtn');
   const dockApplyBtn = document.getElementById('dockApplyBtn');
 
   function applyCakeSelectionToQuote() {
@@ -602,7 +461,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   if (applySelectionBtn) applySelectionBtn.addEventListener('click', applyCakeSelectionToQuote);
-  if (liveApplyBtn) liveApplyBtn.addEventListener('click', applyCakeSelectionToQuote);
   if (dockApplyBtn) dockApplyBtn.addEventListener('click', applyCakeSelectionToQuote);
 
   // 9. Quote Form handling
